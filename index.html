@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMT-BOOST 2.0 | Académie de l'Orientation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* --- VARIABLES DE COULEURS & THEME --- */
+        :root {
+            /* Palette Claire */
+            --primary: #7c3aed;       /* Violet moyen */
+            --primary-dark: #5b21b6;  /* Violet foncé */
+            --secondary: #3b82f6;     /* Bleu Royal */
+            --secondary-light: #eff6ff; 
+            
+            --bg-body: #f8fafc;       
+            --bg-card: #ffffff;       
+            --bg-input: #ffffff;
+            
+            --text-main: #1e293b;     
+            --text-muted: #64748b;    
+            --border: #e2e8f0;        
+            
+            /* Ombres */
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            
+            /* Dégradé Logo */
+            --gradient-logo: linear-gradient(135deg, #7c3aed 0%, #3b82f6 100%);
+            
+            --radius: 16px;
+        }
+
+        /* --- MODE SOMBRE (DARK MODE) --- */
+        [data-theme="dark"] {
+            --primary: #a78bfa; /* Plus clair pour le contraste */
+            --primary-dark: #7c3aed;
+            --secondary: #60a5fa;
+            --secondary-light: #1e3a8a;
+            
+            --bg-body: #0f172a;       /* Bleu nuit très sombre */
+            --bg-card: #1e293b;       /* Gris bleuté foncé */
+            --bg-input: #334155;
+            
+            --text-main: #f1f5f9;     /* Blanc cassé */
+            --text-muted: #94a3b8;    /* Gris clair */
+            --border: #334155;        /* Bordure subtile */
+            
+            /* Ombres assombries */
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+        }
+
+        /* --- RESET & TYPO --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease; }
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background: var(--bg-body); 
+            color: var(--text-main); 
+            line-height: 1.6; 
+            padding-bottom: 3rem;
+        }
+        h1, h2, h3 { font-weight: 700; line-height: 1.2; }
+        a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
+
+        /* --- HEADER --- */
+        header { 
+            background: var(--bg-card); 
+            padding: 1rem 2rem; 
+            border-bottom: 1px solid var(--border);
+            position: sticky; top: 0; z-index: 100;
+            box-shadow: var(--shadow-sm);
+        }
+        .header-content {
+            max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center;
+        }
+        
+        .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+        
+        /* SVG LOGO STYLE */
+        .brand-logo-svg { 
+            width: 48px; height: 48px; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 6px rgba(124, 58, 237, 0.3);
+            flex-shrink: 0; 
+        }
+
+        .brand-text h1 { font-size: 1.3rem; color: var(--text-main); margin: 0; letter-spacing: -0.5px; }
+        .brand-text p { font-size: 0.75rem; color: var(--secondary); margin: 0; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; }
+        
+        .header-actions { display: flex; align-items: center; gap: 15px; }
+
+        /* STYLE BADGE UTILISATEUR */
+        .user-badge {
+            display: flex; align-items: center; gap: 8px;
+            background: #dcfce7; color: #166534;
+            padding: 8px 20px; border-radius: 50px; font-size: 0.9rem; font-weight: 700;
+            border: 1px solid #bbf7d0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            cursor: pointer;
+        }
+        [data-theme="dark"] .user-badge {
+            background: #064e3b; color: #86efac; border-color: #065f46;
+        }
+
+        .user-badge .days-highlight {
+            background: white; color: #15803d;
+            padding: 2px 8px; border-radius: 12px; margin-left: 5px;
+        }
+        [data-theme="dark"] .user-badge .days-highlight {
+            background: #064e3b; color: #4ade80;
+        }
+
+        /* BOUTON THEME */
+        .theme-toggle {
+            background: transparent; border: 1px solid var(--border);
+            color: var(--text-main); width: 40px; height: 40px;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+        }
+        .theme-toggle:hover { background: var(--bg-body); }
+
+        /* --- CONTAINER --- */
+        .container { max-width: 1200px; margin: 0 auto; padding: 3rem 1.5rem; width: 100%; }
+
+        /* --- GRID LAYOUT --- */
+        .landing-grid {
+            display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 3rem;
+            align-items: start;
+        }
+
+        /* --- TABS (ONGLETS DYNAMIQUES) --- */
+        .tabs-container {
+            display: flex; gap: 1rem; margin-bottom: 2rem; border-bottom: 2px solid var(--border); padding-bottom: 2px;
+        }
+        .tab-btn {
+            background: transparent; border: none; padding: 10px 20px; font-size: 1rem; font-weight: 600; color: var(--text-muted); cursor: pointer; border-radius: 8px 8px 0 0; transition: all 0.3s ease;
+        }
+        .tab-btn:hover { color: var(--primary); background: rgba(124, 58, 237, 0.05); }
+        .tab-btn.active { color: var(--primary); border-bottom: 3px solid var(--primary); margin-bottom: -4px; }
+
+        .tab-content { animation: fadeIn 0.4s ease-out; }
+        .hidden { display: none !important; }
+
+        /* --- CARDS & CONTENT --- */
+        .card {
+            background: var(--bg-card); border-radius: var(--radius); padding: 2.5rem;
+            box-shadow: var(--shadow-md); border: 1px solid var(--border);
+            margin-bottom: 2rem;
+        }
+        
+        /* HERO (HOME TAB) */
+        .hero-title {
+            font-size: 2.8rem; background: var(--gradient-logo); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            margin-bottom: 1.5rem; line-height: 1.1;
+        }
+        .hero-desc { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 2rem; }
+        
+        .rubric-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;
+        }
+        .rubric-item {
+            background: var(--secondary-light); padding: 1rem; border-radius: 8px; border-left: 4px solid var(--primary);
+        }
+        .rubric-item h4 { color: var(--primary-dark); font-size: 0.9rem; margin-bottom: 0.25rem; }
+        .rubric-item p { font-size: 0.85rem; color: var(--text-muted); margin: 0; }
+
+        .info-box {
+            background: var(--secondary-light); padding: 1.5rem; border-radius: var(--radius); 
+            border: 1px solid var(--border); 
+        }
+        .info-box h3 { color: var(--secondary); display: flex; align-items: center; gap: 8px; margin-bottom: 1rem; }
+        .check-list { list-style: none; padding: 0; }
+        .check-list li { display: flex; align-items: center; gap: 10px; margin-bottom: 0.8rem; color: var(--text-main); font-size: 0.95rem; }
+        .check-list li svg { width: 20px; height: 20px; color: var(--secondary); flex-shrink: 0; }
+
+        /* ABOUT TAB */
+        .about-layout { display: flex; gap: 2rem; align-items: start; }
+        .about-photo {
+            flex-shrink: 0; width: 200px; height: 250px; 
+            border-radius: 16px; object-fit: cover;
+            box-shadow: var(--shadow-lg); border: 3px solid var(--bg-card);
+            align-self: center; 
+            margin: 0 auto;    
+            display: block;    
+        }
+
+        .bio-text p { margin-bottom: 1rem; color: var(--text-main); font-size: 1rem; }
+        .quote-box {
+            background: linear-gradient(135deg, var(--bg-input) 0%, var(--bg-body) 100%);
+            padding: 1.5rem; border-radius: 12px; border-left: 5px solid var(--primary);
+            font-style: italic; color: var(--primary-dark); font-weight: 500;
+            margin: 1.5rem 0;
+        }
+        .education-section { margin-top: 2rem; }
+        .education-item {
+            display: flex; gap: 1rem; margin-bottom: 1.2rem; align-items: center;
+            background: var(--bg-input); padding: 1rem; border-radius: 10px; border: 1px solid var(--border);
+        }
+        .edu-icon { 
+            width: 40px; height: 40px; background: var(--secondary-light); color: var(--secondary);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold;
+        }
+
+        /* --- LOGIN BOX --- */
+        .login-wrapper { background: var(--bg-card); border-radius: var(--radius); padding: 0.5rem; box-shadow: var(--shadow-xl); border: 1px solid var(--border); }
+        .login-box { background: linear-gradient(180deg, var(--secondary-light) 0%, var(--bg-card) 100%); padding: 2.5rem; border-radius: 12px; text-align: center; }
+        
+        .input-group { margin-bottom: 1.5rem; text-align: left; }
+        .input-label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-main); margin-bottom: 0.5rem; }
+        .form-input {
+            width: 100%; padding: 12px 16px; border: 2px solid var(--border); border-radius: 8px; 
+            font-family: inherit; font-size: 1rem; transition: all 0.2s;
+            background: var(--bg-input); color: var(--text-main);
+        }
+        .form-input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1); }
+
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            width: 100%; padding: 14px; border: none; border-radius: 8px;
+            font-weight: 600; font-size: 1rem; cursor: pointer; color: white;
+            background: var(--gradient-logo); transition: all 0.3s ease;
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 20px -5px rgba(124, 58, 237, 0.4); }
+        .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-muted); width: auto; padding: 10px 24px; }
+        .btn-outline:hover { background: var(--bg-body); color: var(--text-main); border-color: var(--text-main); }
+        
+        .btn-logout {
+            background: var(--bg-card);
+            color: #ef4444; 
+            border: 1px solid #ef4444;
+            width: auto;
+            padding: 8px 16px;
+            font-size: 0.9rem;
+        }
+        .btn-logout:hover {
+            background: #fef2f2;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 6px -1px rgba(239, 68, 68, 0.2);
+        }
+        [data-theme="dark"] .btn-logout:hover {
+            background: #450a0a;
+        }
+
+        .error-msg { 
+            background: #fef2f2; color: #dc2626; padding: 12px; border-radius: 8px; 
+            font-size: 0.9rem; margin-top: 1rem; display: none; border: 1px solid #fecaca; 
+        }
+        [data-theme="dark"] .error-msg {
+            background: #450a0a; color: #f87171; border-color: #7f1d1d;
+        }
+        .machine-id { margin-top: 1rem; font-size: 0.75rem; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 10px; }
+
+        /* Style pour la boîte de validité dans le Welcome */
+        .welcome-validity {
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid var(--border);
+            padding: 1rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+            text-align: left;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .welcome-validity:hover {
+            background: rgba(255, 255, 255, 0.9);
+        }
+        [data-theme="dark"] .welcome-validity {
+            background: rgba(0, 0, 0, 0.2);
+            border-color: #475569;
+        }
+        [data-theme="dark"] .welcome-validity:hover {
+            background: rgba(0, 0, 0, 0.4);
+        }
+        .welcome-validity label {
+            display: block; font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; margin-bottom: 4px;
+        }
+        .welcome-validity .date-val { font-size: 1rem; font-weight: 600; color: var(--text-main); }
+        .welcome-validity .days-val { font-size: 0.9rem; color: var(--primary); font-weight: 700; margin-top: 4px; }
+
+        /* --- MODAL DE CONFIRMATION --- */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px);
+            z-index: 1000; display: flex; align-items: center; justify-content: center;
+            opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+        }
+        .modal-overlay.active { opacity: 1; pointer-events: auto; }
+        
+        .modal-card {
+            background: var(--bg-card); width: 90%; max-width: 450px; padding: 2.5rem;
+            border-radius: 20px; text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            transform: scale(0.9); transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 1px solid var(--border);
+        }
+        .modal-overlay.active .modal-card { transform: scale(1); }
+
+        .icon-circle {
+            width: 80px; height: 80px; background: #dcfce7; color: #166534;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 1.5rem; font-size: 2.5rem;
+        }
+        [data-theme="dark"] .icon-circle {
+            background: #064e3b; color: #4ade80;
+        }
+        
+        .icon-lock {
+            width: 80px; height: 80px; background: #fee2e2; color: #dc2626;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+        [data-theme="dark"] .icon-lock {
+            background: #7f1d1d; color: #f87171;
+        }
+
+        .validity-box {
+            background: var(--bg-body); border: 1px dashed var(--secondary);
+            padding: 1rem; border-radius: 12px; margin: 1.5rem 0;
+        }
+        .validity-label { font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; }
+        .validity-date { font-size: 1.25rem; font-weight: 800; color: var(--secondary); margin-top: 4px; }
+        .validity-days { font-size: 0.9rem; color: var(--primary); margin-top: 5px; font-weight: 600; }
+
+        /* --- DASHBOARD GRID --- */
+        .dashboard-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 2rem;
+        }
+        .test-card {
+            background: var(--bg-card); border-radius: var(--radius); padding: 2rem; border: 1px solid var(--border);
+            display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; overflow: hidden;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+        }
+        .test-card:hover { border-color: var(--primary); box-shadow: var(--shadow-xl); transform: translateY(-5px); }
+        .test-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 6px;
+            background: var(--gradient-logo);
+        }
+        .test-icon { font-size: 3rem; margin-bottom: 1rem; display: block; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1)); }
+        .test-title { font-size: 1.25rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.5rem; }
+        .test-sub { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 2rem; }
+        
+        /* --- MANUEL STYLE (Integré) --- */
+        .manual-layout {
+            display: grid; grid-template-columns: 250px 1fr; gap: 2rem;
+        }
+        .manual-sidebar { position: sticky; top: 100px; height: fit-content; }
+        .manual-nav-link {
+            display: block; padding: 10px 0; color: var(--text-muted);
+            text-decoration: none; border-left: 2px solid transparent; padding-left: 1rem;
+            transition: all 0.2s; font-size: 0.9rem;
+        }
+        .manual-nav-link:hover { color: var(--primary); border-left-color: var(--primary-light); background: var(--secondary-light); }
+        .manual-nav-link.active { color: var(--primary-dark); font-weight: 700; border-left-color: var(--primary); }
+
+        .manual-section { background: var(--bg-card); padding: 2rem; border-radius: var(--radius); box-shadow: var(--shadow-sm); margin-bottom: 2rem; border: 1px solid var(--border); }
+        .manual-section h2 { font-size: 1.4rem; margin-bottom: 1rem; color: var(--primary-dark); display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
+        .manual-section h3 { font-size: 1.1rem; margin-top: 1.5rem; margin-bottom: 0.5rem; color: var(--text-main); }
+        .manual-section p, .manual-section ul { color: var(--text-main); margin-bottom: 1rem; }
+        
+        .manual-hero { text-align: center; padding: 2rem; background: linear-gradient(135deg, var(--secondary-light) 0%, var(--bg-card) 100%); border-radius: var(--radius); margin-bottom: 2rem; border: 1px solid var(--border); }
+        .manual-hero h1 { font-size: 1.8rem; margin-bottom: 0.5rem; color: var(--primary); }
+
+        /* --- FOOTER --- */
+        footer { margin-top: 5rem; padding: 3rem 0; border-top: 1px solid var(--border); background: var(--bg-card); text-align: center; }
+        .author-info { display: inline-block; text-align: left; padding: 1.5rem; background: var(--bg-body); border-radius: var(--radius); }
+        .author-name { color: var(--primary-dark); font-weight: 800; font-size: 1.1rem; }
+        .author-role { color: var(--text-main); font-weight: 600; font-size: 0.9rem; }
+        .copyright { margin-top: 2rem; font-size: 0.85rem; color: var(--text-muted); }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 900px) {
+            .landing-grid { grid-template-columns: 1fr; }
+            .hero-title { font-size: 2.2rem; }
+            .login-wrapper { margin-top: 2rem; }
+            .about-layout { flex-direction: column; align-items: center; text-align: center; }
+            .manual-layout { grid-template-columns: 1fr; }
+            .manual-sidebar { display: none; }
+        }
+        @media (max-width: 600px) {
+            .header-content { flex-direction: column; gap: 10px; }
+            .card { padding: 1.5rem; }
+            .tabs-container { flex-direction: column; gap: 0.5rem; }
+            .tab-btn { width: 100%; border-radius: 8px; text-align: center; }
+            .tab-btn.active { border-bottom: none; background: var(--secondary-light); color: var(--primary-dark); }
+            #dashboard-header { flex-direction: column; gap: 1rem; }
+            
+            /* Ajustement badge sur mobile */
+            .user-badge { width: 100%; justify-content: center; }
+        }
+
+        .fade-in { animation: fadeIn 0.5s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-content">
+        <!-- LOGO AO -->
+        <div class="brand" onclick="handleBrandClick()">
+            <svg class="brand-logo-svg" viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#7c3aed;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#3b82f6;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+                <path d="M25 5 L10 15 L10 35 L25 45 L40 35 L40 15 L25 5 Z" fill="url(#logoGradient)" />
+                <text x="25" y="29" font-family="Arial, sans-serif" font-weight="bold" font-size="14" fill="white" text-anchor="middle" dominant-baseline="middle" style="letter-spacing: 2px;">AO</text>
+            </svg>
+            <div class="brand-text">
+                <h1>Académie de l'Orientation</h1>
+                <p>Digitalisation & Innovation <strong style="color : blue">(EMT-BOOST 2.0)</strong></p>
+            </div>
+        </div>
+        
+        <div class="header-actions">
+            <!-- BOUTON THEME SOMBRE -->
+            <button class="theme-toggle" onclick="toggleTheme()" aria-label="Changer le thème">
+                <svg id="theme-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            </button>
+
+            <!-- BADGE UTILISATEUR AVEC COMPTEUR DE JOURS (Cliquable pour voir détails) -->
+            <div id="user-status" class="user-badge hidden" onclick="showDaysModal()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Licence Active : <span id="header-days-count" class="days-highlight">0</span> j</span>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- LANDING PAGE CONTENT (GRID) -->
+    <div id="landing-view" class="landing-grid fade-in">
+        
+        <!-- COLONNE GAUCHE : CONTENU + ONGLETS -->
+        <div>
+            <!-- NAVIGATION PAR ONGLETS -->
+            <div class="tabs-container">
+                <button class="tab-btn active" onclick="switchTab('home', this)">Accueil</button>
+                <button class="tab-btn" onclick="switchTab('about', this)">À propos</button>
+                <!-- BOUTON MANUEL MODIFIÉ : Ouvre l'onglet interne au lieu d'un lien externe -->
+                <button class="tab-btn" onclick="switchTab('manuel', this)">Manuel d'utilisation</button>
+            </div>
+
+            <!-- ONGLET 1 : ACCUEIL -->
+            <div id="tab-home" class="tab-content">
+                <h2 class="hero-title">Modernisation de l'Orientation Scolaire</h2>
+                <p class="hero-desc">
+                    Bienvenue dans <span style="font-weight:bold">le programme de Digitalisation des Services de l'Orientation au Cameroun (DIGISOC)</span>. L'EMT évalue vos habitudes de travail, votre concentration et votre motivation pour vous guider vers la réussite.
+                </p>
+
+                <div class="card">
+                    <h3 style="color: var(--primary); margin-bottom: 1.5rem; display:flex; align-items:center; gap:10px;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                        Structure du Test EMT
+                    </h3>
+                    <div class="rubric-grid">
+                        <div class="rubric-item">
+                            <h4>Q 1 à 10</h4>
+                            <p>Planning & Timing</p>
+                        </div>
+                        <div class="rubric-item">
+                            <h4>Q 11 à 30</h4>
+                            <p>Technique d'étude</p>
+                        </div>
+                        <div class="rubric-item">
+                            <h4>Q 31 à 40</h4>
+                            <p>Approche & Concentration</p>
+                        </div>
+                        <div class="rubric-item">
+                            <h4>Q 41 à 50</h4>
+                            <p>Motivation</p>
+                        </div>
+                    </div>
+                    <div style="margin-top: 1.5rem; font-size: 0.9rem; color: var(--text-muted);">
+                        <strong>⏱️ Durée :</strong> Automatique | <strong>🎓 Public :</strong> Junior (1er cycle) & Senior (2nd cycle)
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <h3>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                        Mode d'emploi
+                    </h3>
+                    <p style="font-size: 0.95rem; color: var(--text-main); margin-bottom: 1rem;">
+                        Soyez sincère envers vous-même. Vos réponses (Toujours/Souvent/Oui/Non) restent confidentielles et visent à identifier vos axes d'amélioration.
+                    </p>
+                </div>
+            </div>
+
+            <!-- ONGLET 2 : À PROPOS -->
+            <div id="tab-about" class="tab-content hidden">
+                <div class="card">
+                    <div class="about-layout">
+                        <img src="image/fje.jpg.png" alt="Franck Joseph Essomba" class="about-photo">
+                        <div class="bio-text">
+                            <h2 style="color: var(--primary-dark); margin-bottom: 1rem; font-size: 1.8rem;">FRANCK JOSEPH ESSOMBA</h2>
+                            <p style="color: var(--secondary); font-weight: 600; margin-bottom: 1rem;">Innovateur éducatif et Conseiller d'Orientation | CEO de l’Académie de l’Orientation</p>
+                            
+                            <p>
+                                Conseiller Principal d'Orientation passionné par la digitalisation et l'innovation pédagogique. Auteur et concepteur du programme <strong>DIGISOC.</strong> Alliant expertise psychométrique, sens du service public et innovation numérique, je transforme l'orientation scolaire pour qu'elle soit rapide, précise et inclusive.
+                            </p>
+                            <p>
+                                Je veux déployer des solutions innovantes pour moderniser l'orientation scolaire à l'échelle nationale voire sous régionale. La version pilote des tests EMT-BOOST 1.0 a été  conçue sur excel et a été utilisée au Lycée Bilingue de Magba par son créateur. Les résultats intéressants de cette version test aura été le catalyseur logique de cette version.
+                            </p>
+
+                            <div class="quote-box">
+                                "Digitaliser les tests d'orientation scolaire pour rendre l'évaluation plus rapide, plus fiable et plus accessible à chaque élève, même dans les zones reculées."
+                            </div>
+
+                            <div class="education-section">
+                                <h3 style="color: var(--text-main); border-left: 4px solid var(--secondary); padding-left: 10px;">FORMATION</h3>
+                                <div class="education-item">
+                                    <div class="edu-icon">D</div>
+                                    <div>
+                                        <div style="font-weight: 700;">Diplôme des Conseillers d'Orientation</div>
+                                        <div style="font-size: 0.9rem; color: var(--text-muted);">ENSET d'Ebolowa, 2019</div>
+                                    </div>
+                                </div>
+                                <div class="education-item">
+                                    <div class="edu-icon">M</div>
+                                    <div>
+                                        <div style="font-weight: 700;">Master 2 en Ingénierie politique</div>
+                                        <div style="font-size: 0.9rem; color: var(--text-muted);">Yaoundé 1, 2023</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ONGLET 3 : MANUEL (INTÉGRÉ ET DÉVERROUILLÉ) -->
+            <div id="tab-manuel" class="tab-content hidden">
+                <div class="manual-hero">
+                    <h1>Manuel d'Utilisation du Test EMT</h1>
+                    <p style="color: var(--text-muted);">Programme de Digitalisation des Services de l'Orientation au Cameroun</p>
+                </div>
+                
+                <div class="manual-layout">
+                    <aside class="manual-sidebar">
+                        <nav>
+                            <h3 style="margin-bottom: 1rem; font-size: 0.9rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 1px;">Sommaire</h3>
+                            <a href="#m-intro" class="manual-nav-link">1. Introduction</a>
+                            <a href="#m-prerequis" class="manual-nav-link">2. Prérequis</a>
+                            <a href="#m-activation" class="manual-nav-link">3. Activation</a>
+                            <a href="#m-selection" class="manual-nav-link">4. Sélection du Test</a>
+                            <a href="#m-Passation" class="manual-nav-link">5. Passation</a>
+                            <a href="#m-faq" class="manual-nav-link">6. Dépannage</a>
+                        </nav>
+                    </aside>
+                    
+                    <main>
+                        <section id="m-intro" class="manual-section">
+                            <h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg> 1. Introduction</h2>
+                            <p>Bienvenue dans l'outil d'évaluation <strong>EMT (Examen de la Méthode de Travail)</strong>. Ce test numérique permet d'analyser vos habitudes de travail, vos techniques d'étude, votre concentration et votre motivation.</p>
+                            <p>L'application est conçue pour être rapide, précise et inclusive. Elle fonctionne en mode hybride : une activation sécurisée en ligne, puis un fonctionnement <strong>hors ligne</strong> (sans internet).</p>
+                        </section>
+
+                        <section id="m-prerequis" class="manual-section">
+                            <h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg> 2. Prérequis Techniques</h2>
+                            <p>Avant de commencer, assurez-vous d'avoir :</p>
+                            <ul>
+                                <li><strong>Matériel :</strong> Ordinateur.</li>
+                                <li><strong>Navigateur :</strong> Google Chrome, Firefox, Safari ou Microsoft Edge.</li>
+                                <li><strong>Connexion Internet :</strong> <strong>Obligatoire uniquement pour la première activation</strong> (validation de la clé).</li>
+                                <li><strong>Clé de Licence :</strong> Un code unique à usage unique est fourni par l'Académie de l'Orientation. Validité de <strong>30, 90 ou 365 JOURS</strong>.</li>
+                            </ul>
+                        </section>
+
+                        <section id="m-activation" class="manual-section">
+                            <h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> 3. Étape 1 : Activation de la Licence</h2>
+                            <p>L'accès au test est sécurisé par une licence. <strong>Aucun utilisateur ne peut passer le test sans une clé valide.</strong></p>
+                            <ol style="margin-left: 1.5rem; margin-bottom: 1.5rem;">
+                                <li><strong>Ouvrez la page d'accueil.</strong></li>
+                                <li>Dans la colonne de droite, cliquez sur le champ <strong>"Clé de Licence"</strong>.</li>
+                                <li>Entrez votre code fourni (format : <code>XXXX-XXXX-XXXX</code>).</li>
+                                <li>Cliquez sur le bouton <strong>"Valider"</strong>.</li>
+                            </ol>
+                            <div style="background: #fef2f2; border-left: 4px solid #dc2626; padding: 1rem; border-radius: 4px; font-size: 0.9rem; color: black">
+                                <strong>⚠️⚠️ IMPORTANT :</strong> Une fois la clé validée, elle est définitivement liée à votre appareil (ordinateur/tablette). Elle ne peut pas être utilisée sur un autre appareil. Inutile de manipuler la date de votre PC pour contourner la validité de votre licence : <span style="color:red; font-weight:bold">celà entraînera le blocage direct et sans rémédiation de votre test.</span>
+                            </div>
+                        </section>
+                        
+                        <section id="m-selection" class="manual-section">
+                            <h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 7.76 14.12 1.41 16.24 10.59 5.41 19.29 3 22.59 14.12 13.41"></polygon></svg> 4. Étape 2 : Sélection du Test</h2>
+                            <p>Une fois connecté, le <strong>Tableau de Bord</strong> affiche 4 options. Sélectionnez celle qui correspond strictement à votre profil :</p>
+                            <ul>
+                                <li><strong>Junior Fille :</strong> 1er Cycle/Fille (6ème, 5ème, 4ème, 3ème).</li>
+                                <li><strong>Junior Garçon :</strong> 1er Cycle/Garçon (6ème, 5ème, 4ème, 3ème).</li>
+                                <li><strong>Senior Fille :</strong> 2nd Cycle/Fille (Seconde, Première, Terminale).</li>
+                                <li><strong>Senior Garçon :</strong> 2nd Cycle/Garçon (Seconde, Première, Terminale).</li>
+                            </ul>
+                        </section>
+                        
+                        <section id="m-Passation" class="manual-section">
+                            <h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 7.76 14.12 1.41 16.24 10.59 5.41 19.29 3 22.59 14.12 13.41"></polygon></svg> 5. Passation, Résultats et Export</h2>
+                            <p>Une fois vous avez cliqué sur le test , une <strong>page avec des questions s'ouvre</strong> choisissez les options de réponse. Vous devez obligatoirement répondre à toutes les questions pour avancer.</p>
+                            <p>Une fois parvenu au bout du questionnaire, cliquez sur le bouton <em>Terminer</em> pour passer à l'étape suivante :</p>
+                            <ul>
+                                <li><strong>La feuille de correction :</strong> Le rapport identifie vos forces et vos axes d'amélioration en matière de méthodologie de travail. Téléchargez-là en cliquant sur le bouton exporter le pdf en bas de page. Puis sur voir le Rapport final.</li>
+                                <li><strong>Rapport PDF : :</strong>L'outil génère directement un rapport PDF détaillé de vos résultats.</li>
+                                <li><strong>Sauvegarde ::</strong> 2Vous pouvez télécharger et imprimer ce rapport pour la suite du suivi</li>
+    
+                            </ul>
+                        </section>
+
+                        <section id="m-faq" class="manual-section" style="color : black">
+                            <h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg> 6. Dépannage (FAQ)</h2>
+                            
+                            <div style="background: #f0fdf4; border-left: 4px solid #16a34a; padding: 1rem; border-radius: 4px; margin-bottom: 1rem;">
+                                <strong>Q : J'ai un message "Erreur de connexion au serveur".</strong><br>
+                                <strong>R :</strong> Vérifiez votre connexion internet. Cette erreur n'apparaît que lors de la <strong>première</strong> validation de la clé. Une fois activée, le test fonctionne hors ligne.
+                            </div>
+                            
+                            <div style="background: #f0fdf4; border-left: 4px solid #16a34a; padding: 1rem; border-radius: 4px;">
+                                <strong>Q : Message "Cette licence a déjà été utilisée".</strong><br>
+                                <strong>R :</strong> Cela signifie que la clé que vous avez entrée a déjà été validée sur un appareil. Chaque clé ne fonctionne qu'une seule fois.
+                            </div>
+                        </section>
+                    </main>
+                </div>
+            </div>
+        </div>
+
+        <!-- COLONNE DROITE : LOGIN / ACCESS -->
+        <div>
+            <!-- VUE BIENVENUE (QUAND CONNECTÉ) -->
+            <div id="dashboard-access-view" class="login-wrapper hidden" style="border: 2px solid var(--primary); margin-bottom: 2rem;">
+                <div class="login-box">
+                    <div style="font-size: 3rem; margin-bottom: 0.5rem;">👋</div>
+                    <h2 style="color: var(--primary); margin-bottom: 0.5rem;">Bienvenue !</h2>
+                    <p style="color: var(--text-muted); margin-bottom: 2rem; font-size: 0.95rem;">Votre licence est active et prête.</p>
+                    
+                    <!-- BOUTON D'INFORMATION JOURS RESTANTS -->
+                    <div class="welcome-validity" onclick="showDaysModal()">
+                        <label>Validité de la licence</label>
+                        <div class="date-val" id="welcome-expiry-date">--/--/----</div>
+                        <div class="days-val" id="welcome-days-count">-- jour(s) restant(s)</div>
+                    </div>
+                    
+                    <button class="btn" onclick="activateSession()">
+                        Accéder aux Tests
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- VUE LOGIN (QUAND DÉCONNECTÉ) -->
+            <div id="login-view" class="login-wrapper">
+                <div class="login-box">
+                    <div style="font-size: 3rem; margin-bottom: 0.5rem;">🔐</div>
+                    <h2 style="color: var(--text-main); margin-bottom: 0.5rem;">Connexion Sécurisée</h2>
+                    <p style="color: var(--text-muted); margin-bottom: 2rem; font-size: 0.95rem;">Entrez votre clé.</p>
+
+                    <form onsubmit="event.preventDefault(); authApp();">
+                        <div class="input-group">
+                            <label class="input-label">Clé de Licence</label>
+                            <input type="text" id="license-key" class="form-input" style="text-align:center" placeholder="XXX-XXXXX-?-XXXXX" autocomplete="off">
+                        </div>
+                        <button type="submit" class="btn">
+                            Valider
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        </button>
+                    </form>
+
+                    <div id="auth-error" class="error-msg"></div>
+                    <div class="machine-id">ID Machine : <span id="pc-id">...</span></div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 2rem; background: #1e293b; color: white; border: none;">
+                <h3 style="color: white; display:flex; align-items:center; gap:10px; margin-bottom:1rem; font-weight:bold">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                    Fonctionnalités de l'outils
+                </h3>
+                <ul class="check-list">
+                    <li style="color:white">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        Fonctionne hors ligne
+                    </li>
+                    <li style="color:white">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        Calcul automatique des scores
+                    </li>
+                    <li style="color:white">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        Édition instantanée des résultats et exportation du rapport PDF
+                    </li>
+                    <li style="color:white">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        Aucune intervention manuelle
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- DASHBOARD (Tests) -->
+    <div id="dashboard-view" class="hidden fade-in">
+        <!-- HEADER DU DASHBOARD -->
+        <div id="dashboard-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+            <div>
+                <h2 style="font-size: 2rem; margin-bottom: 0.5rem; color: var(--text-main);">Tableau de Bord</h2>
+                <p style="color: var(--text-muted);">Sélectionnez le test correspondant à votre profil.</p>
+            </div>
+            <button class="btn btn-logout" onclick="requestAdminLogout()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                Déconnexion (Admin)
+            </button>
+        </div>
+
+        <div class="dashboard-grid">
+            <a href="emt_JF.html" class="test-card">
+                <span class="test-icon">📝</span>
+                <div class="test-title">Junior Fille</div>
+                <div class="test-sub">1er Cycle (6ème - 3ème)</div>
+                <div class="btn" style="width: auto; padding: 10px 30px;">Passer le test</div>
+            </a>
+
+            <a href="junior_garcon.html" class="test-card">
+                <span class="test-icon">🚀</span>
+                <div class="test-title">Junior Garçon</div>
+                <div class="test-sub">1er Cycle (6ème - 3ème)</div>
+                <div class="btn" style="width: auto; padding: 10px 30px;">Passer le test</div>
+            </a>
+
+            <a href="senior_fille.html" class="test-card">
+                <span class="test-icon">🧠</span>
+                <div class="test-title">Senior Fille</div>
+                <div class="test-sub">2nd Cycle (2nd - Term)</div>
+                <div class="btn" style="width: auto; padding: 10px 30px;">Passer le test</div>
+            </a>
+
+            <a href="senior_garcon.html" class="test-card">
+                <span class="test-icon">⭐</span>
+                <div class="test-title">Senior Garçon</div>
+                <div class="test-sub">2nd Cycle (2nd - Term)</div>
+                <div class="btn" style="width: auto; padding: 10px 30px;">Passer le test</div>
+            </a>
+        </div>
+
+        <div style="text-align: center; margin-top: 3rem;">
+            <button class="btn btn-outline" onclick="goBack()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:8px"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                Retour à l'accueil
+            </button>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <div class="author-info" style="text-align:center">
+        <div class="author-name">Franck Joseph ESSOMBA</div>
+        <div class="author-role">Conseiller Principal d'Orientation & CEO Académie de l’Orientation</div>
+        <div style="font-size: 0.9rem; color: var(--text-muted); margin-top: 5px;">Tél: 695 000 382 / 675 550 430</div>
+    </div>
+    <div class="copyright">
+        © 2026 Académie de l'Orientation. Tous droits réservés.
+    </div>
+</footer>
+
+<!-- MODAL DE CONFIRMATION (LICENCE) -->
+<div id="success-modal" class="modal-overlay">
+    <div class="modal-card">
+        <div class="icon-circle">✓</div>
+        <h2 style="color: var(--text-main); margin-bottom: 0.5rem;">Licence Activée !</h2>
+        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Votre clé de licence a été validée.</p>
+        
+        <div class="validity-box">
+            <div class="validity-label">Durée de validité</div>
+            <div class="validity-date" id="modal-expiry-date">--/--/----</div>
+            <div class="validity-days" id="modal-days-remaining">Calcul en cours...</div>
+        </div>
+
+        <button class="btn" onclick="confirmActivation()">
+            Commencer
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+    </div>
+</div>
+
+<!-- MODAL INFO JOURS (Clic sur le badge) -->
+<div id="days-info-modal" class="modal-overlay">
+    <div class="modal-card">
+        <div style="width: 60px; height: 60px; background: var(--secondary-light); color: var(--secondary); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        </div>
+        <h2 style="color: var(--text-main); margin-bottom: 0.5rem;">Détails de la Licence</h2>
+        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Voici les informations de votre abonnement actuel.</p>
+        
+        <div class="validity-box">
+            <div class="validity-label">Date d'expiration</div>
+            <div class="validity-date" id="info-modal-date">--/--/----</div>
+            <div class="validity-days" id="info-modal-days">-- jours restants</div>
+        </div>
+
+        <button class="btn" onclick="document.getElementById('days-info-modal').classList.remove('active')">Fermer</button>
+    </div>
+</div>
+
+<!-- MODAL ADMIN (DÉCONNEXION) -->
+<div id="admin-modal" class="modal-overlay">
+    <div class="modal-card">
+        <div class="icon-lock">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        </div>
+        <h2 style="color: var(--text-main); margin-bottom: 0.5rem;">Accès Administrateur</h2>
+        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Veuillez entrer le mot de passe pour confirmer la déconnexion.</p>
+        
+        <div class="input-group" style="text-align: left;">
+            <label class="input-label">Mot de passe</label>
+            <input type="password" id="admin-pass-input" class="form-input" placeholder="••••••">
+        </div>
+
+        <div id="admin-error" class="error-msg"></div>
+
+        <button class="btn" onclick="confirmAdminLogout()">
+            Confirmer
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        </button>
+        <button class="btn btn-outline" onclick="closeAdminModal()" style="margin-top: 0.5rem; width: 100%;">Annuler</button>
+    </div>
+</div>
+
+<script>
+const SERVERS={'30':'https://script.google.com/macros/s/AKfycbz4Oi9uVT4c_5_qC6zTh-hcZo1HHiJhXJRZ8Hto4T0mQ6EYQXFyranxQs38tdpHBvyh/exec','90':'https://script.google.com/macros/s/AKfycbzr4u4F3jKJVItGDyQLJ5XGil7OckhmHPWWBo3Gj4UzAcDgnKybuYkMZj6HDmgvqxm7/exec','365':'https://script.google.com/macros/s/AKfycbx9UvITUU7193RdngvdITRiIKsr8E4WIEUFUcHSjUwNtoYrPuQSg9_Ey5izTcDTDWxM/exec'};const ADMIN_PASSWORD='krizalides';const STORAGE_KEY='emt_auth_token';function initTheme(){const _0x43cd2f=localStorage['getItem']('theme');const _0x52fd1c=document['getElementById']('theme-icon');if(_0x43cd2f==='dark'){document['documentElement']['setAttribute']('data-theme','dark');_0x52fd1c['innerHTML']='<path\x20d=\x22M12\x203a6\x206\x200\x200\x200\x209\x209\x209\x209\x200\x201\x201-9-9Z\x22></path>';}}function toggleTheme(){const _0x3b6e57=document['documentElement'];const _0x2e825a=_0x3b6e57['getAttribute']('data-theme')==='dark';const _0x4ebe28=document['getElementById']('theme-icon');if(_0x2e825a){_0x3b6e57['removeAttribute']('data-theme');localStorage['setItem']('theme','light');_0x4ebe28['innerHTML']='<path\x20d=\x22M21\x2012.79A9\x209\x200\x201\x201\x2011.21\x203\x207\x207\x200\x200\x200\x2021\x2012.79z\x22></path>';}else{_0x3b6e57['setAttribute']('data-theme','dark');localStorage['setItem']('theme','dark');_0x4ebe28['innerHTML']='<path\x20d=\x22M12\x203a6\x206\x200\x200\x200\x209\x209\x209\x209\x200\x201\x201-9-9Z\x22></path>';}}function getMachineID(){const _0x51b457=window['navigator'];const _0x3f61fe=window['screen'];const _0xc4ac7a=_0x51b457['userAgent']+_0x51b457['language']+_0x3f61fe['colorDepth']+_0x3f61fe['width']+_0x3f61fe['height'];let _0x202cb0=0x0;for(let _0x1a298a=0x0;_0x1a298a<_0xc4ac7a['length'];_0x1a298a++){_0x202cb0=(_0x202cb0<<0x5)-_0x202cb0+_0xc4ac7a['charCodeAt'](_0x1a298a);_0x202cb0=_0x202cb0&_0x202cb0;}return'PC-'+Math['abs'](_0x202cb0);}document['getElementById']('pc-id')['textContent']=getMachineID();function getServerUrl(_0x3519bd){if(_0x3519bd['includes']('-A-'))return SERVERS['365'];if(_0x3519bd['includes']('-90J-'))return SERVERS['90'];if(_0x3519bd['includes']('-30J-'))return SERVERS['30'];return null;}function checkTimeTampering(){const _0x3a5eb2=localStorage['getItem'](STORAGE_KEY);if(!_0x3a5eb2)return!![];const _0x5ac3d5=JSON['parse'](_0x3a5eb2);if(!_0x5ac3d5['lastLoginRaw']){_0x5ac3d5['lastLoginRaw']=Date['now']();localStorage['setItem'](STORAGE_KEY,JSON['stringify'](_0x5ac3d5));return!![];}const _0x4085ce=Date['now']();const _0x20aae4=_0x5ac3d5['lastLoginRaw'];if(_0x4085ce<_0x20aae4){console['error']('Détection\x20de\x20triche\x20:\x20Horloge\x20système\x20reculée.');return![];}_0x5ac3d5['lastLoginRaw']=_0x4085ce;localStorage['setItem'](STORAGE_KEY,JSON['stringify'](_0x5ac3d5));return!![];}function updateLicenseUI(){const _0xad35ff=localStorage['getItem'](STORAGE_KEY);if(_0xad35ff){const _0x47bd22=JSON['parse'](_0xad35ff);let _0x509dab=getTimeRemaining(_0x47bd22['expiry']);if(_0x509dab<0x0)_0x509dab=0x0;const _0x46d295=document['getElementById']('header-days-count');if(_0x46d295)_0x46d295['textContent']=_0x509dab;const _0x1c6921=document['getElementById']('welcome-days-count');const _0x59d8ea=document['getElementById']('welcome-expiry-date');if(_0x1c6921&&_0x59d8ea){_0x59d8ea['textContent']=formatDateFr(_0x47bd22['expiry']);_0x1c6921['textContent']=_0x509dab>0x0?'Il\x20reste\x20'+_0x509dab+'\x20jour(s)':'Expiré';if(_0x509dab>0x0&&_0x509dab<=0x5){_0x1c6921['style']['color']='#dc2626';}else{_0x1c6921['style']['color']='var(--primary)';}}}}function showDaysModal(){const _0x1a4adf=localStorage['getItem'](STORAGE_KEY);if(_0x1a4adf){const _0x365251=JSON['parse'](_0x1a4adf);document['getElementById']('info-modal-date')['textContent']=formatDateFr(_0x365251['expiry']);const _0x3b4898=getTimeRemaining(_0x365251['expiry']);document['getElementById']('info-modal-days')['textContent']=(_0x3b4898>0x0?_0x3b4898:0x0)+'\x20jours\x20restants';document['getElementById']('days-info-modal')['classList']['add']('active');}}function switchTab(_0x2578a9,_0x618b81){const _0x1fe76c=document['querySelectorAll']('.tab-content');_0x1fe76c['forEach'](_0x590005=>_0x590005['classList']['add']('hidden'));const _0x3e14b0=document['querySelectorAll']('.tab-btn');_0x3e14b0['forEach'](_0x19a954=>_0x19a954['classList']['remove']('active'));const _0x2afd4f=document['getElementById']('tab-'+_0x2578a9);if(_0x2afd4f)_0x2afd4f['classList']['remove']('hidden');if(_0x618b81)_0x618b81['classList']['add']('active');}function formatDateFr(_0x27f96e){const _0x28844e={'weekday':'long','year':'numeric','month':'long','day':'numeric'};const _0x551249=new Date(_0x27f96e);return _0x551249['toLocaleDateString']('fr-FR',_0x28844e);}function getTimeRemaining(_0x18689d){const _0xdba300=Date['parse'](_0x18689d)-Date['parse'](new Date());const _0x50f75d=Math['floor'](_0xdba300/(0x3e8*0x3c*0x3c*0x18));return _0x50f75d;}async function authApp(){const _0x3d042c=document['getElementById']('license-key')['value']['trim']();const _0x5ecc49=document['getElementById']('auth-error');if(!_0x3d042c){_0x5ecc49['textContent']='Veuillez\x20entrer\x20une\x20clé.';_0x5ecc49['style']['display']='block';return;}const _0x531125=getServerUrl(_0x3d042c);if(!_0x531125){_0x5ecc49['textContent']='Clé\x20invalide';_0x5ecc49['style']['display']='block';return;}const _0x473300=localStorage['getItem'](STORAGE_KEY);const _0xb039ea=_0x473300?JSON['parse'](_0x473300):null;if(_0xb039ea&&_0x3d042c===_0xb039ea['key']){console['log']('Vérification\x20HORS\x20LIGNE\x20(Locale)\x20en\x20cours...');if(new Date(_0xb039ea['expiry'])>new Date()){updateLicenseUI();activateSession();return;}else{_0x5ecc49['textContent']='Cette\x20licence\x20a\x20expiré.';_0x5ecc49['style']['display']='block';return;}}const _0x467fb8=document['querySelector']('#login-view\x20.btn');const _0x2c6cf3=_0x467fb8['innerHTML'];_0x467fb8['innerHTML']='Vérification\x20en\x20cours...';_0x467fb8['style']['opacity']='0.8';_0x467fb8['disabled']=!![];try{const _0x504716=await fetch(_0x531125,{'method':'POST','body':JSON['stringify']({'key':_0x3d042c,'pcid':getMachineID(),'pcDate':new Date()['toISOString']()})});const _0x4dd51b=await _0x504716['json']();if(_0x4dd51b['success']){const _0xb8f008={'key':_0x3d042c,'pcid':getMachineID(),'expiry':_0x4dd51b['expiry'],'lastLogin':new Date()['toISOString'](),'lastLoginRaw':Date['now']()};localStorage['setItem'](STORAGE_KEY,JSON['stringify'](_0xb8f008));showSuccessModal(_0x4dd51b['expiry']);}else{_0x5ecc49['textContent']=_0x4dd51b['message'];_0x5ecc49['style']['display']='block';_0x467fb8['innerHTML']=_0x2c6cf3;_0x467fb8['style']['opacity']='1';_0x467fb8['disabled']=![];}}catch(_0x131e2d){console['error'](_0x131e2d);_0x5ecc49['textContent']='Erreur\x20de\x20connexion\x20au\x20serveur.';_0x5ecc49['style']['display']='block';_0x467fb8['innerHTML']=_0x2c6cf3;_0x467fb8['style']['opacity']='1';_0x467fb8['disabled']=![];}}function showSuccessModal(_0x3cf592){const _0x4c7f17=document['getElementById']('success-modal');const _0x4832c6=document['getElementById']('modal-expiry-date');const _0x32cd6c=document['getElementById']('modal-days-remaining');_0x4832c6['textContent']=formatDateFr(_0x3cf592);const _0x2b75f0=getTimeRemaining(_0x3cf592);if(_0x2b75f0>0x0){_0x32cd6c['textContent']='Il\x20vous\x20reste\x20'+_0x2b75f0+'\x20jour(s)\x20d\x27utilisation.';}else{_0x32cd6c['textContent']='Votre\x20licence\x20expire\x20aujourd\x27hui.';}_0x4c7f17['classList']['add']('active');const _0x4e1a90=document['querySelector']('#login-view\x20.btn');_0x4e1a90['innerHTML']='Valider\x20<svg\x20width=\x2218\x22\x20height=\x2218\x22\x20viewBox=\x220\x200\x2024\x2024\x22\x20fill=\x22none\x22\x20stroke=\x22currentColor\x22\x20stroke-width=\x222\x22\x20stroke-linecap=\x22round\x22\x20stroke-linejoin=\x22round\x22><line\x20x1=\x225\x22\x20y1=\x2212\x22\x20x2=\x2219\x22\x20y2=\x2212\x22></line><polyline\x20points=\x2212\x205\x2019\x2012\x2012\x2019\x22></polyline></svg>';_0x4e1a90['style']['opacity']='1';_0x4e1a90['disabled']=![];}function confirmActivation(){document['getElementById']('success-modal')['classList']['remove']('active');updateLicenseUI();activateSession();}function activateSession(){document['getElementById']('landing-view')['classList']['add']('hidden');document['getElementById']('dashboard-view')['classList']['remove']('hidden');document['getElementById']('user-status')['classList']['remove']('hidden');window['scrollTo'](0x0,0x0);}function goBack(){document['getElementById']('dashboard-view')['classList']['add']('hidden');document['getElementById']('landing-view')['classList']['remove']('hidden');updateLicenseUI();window['scrollTo'](0x0,0x0);}function handleBrandClick(){const _0x3baa2d=localStorage['getItem'](STORAGE_KEY);if(_0x3baa2d){const _0x11b2e3=JSON['parse'](_0x3baa2d);if(new Date(_0x11b2e3['expiry'])>new Date()){if(checkTimeTampering()){activateSession();}else{alert('⚠️\x20Sécurité\x20:\x20La\x20date\x20de\x20votre\x20système\x20a\x20été\x20modifiée.');localStorage['removeItem'](STORAGE_KEY);window['location']['reload']();}}else{localStorage['removeItem'](STORAGE_KEY);window['location']['reload']();}}else{window['scrollTo'](0x0,0x0);}}function requestAdminLogout(){document['getElementById']('admin-modal')['classList']['add']('active');document['getElementById']('admin-error')['style']['display']='none';document['getElementById']('admin-pass-input')['value']='';document['getElementById']('admin-pass-input')['focus']();}function closeAdminModal(){document['getElementById']('admin-modal')['classList']['remove']('active');}function confirmAdminLogout(){const _0x3129b9=document['getElementById']('admin-pass-input')['value'];const _0x41c714=document['getElementById']('admin-error');if(_0x3129b9===ADMIN_PASSWORD){performLogout();}else{_0x41c714['textContent']='Mot\x20de\x20passe\x20administrateur\x20incorrect.';_0x41c714['style']['display']='block';}}function performLogout(){localStorage['removeItem'](STORAGE_KEY);closeAdminModal();document['getElementById']('dashboard-view')['classList']['add']('hidden');document['getElementById']('landing-view')['classList']['remove']('hidden');document['getElementById']('user-status')['classList']['add']('hidden');document['getElementById']('dashboard-access-view')['classList']['add']('hidden');document['getElementById']('login-view')['classList']['remove']('hidden');window['scrollTo'](0x0,0x0);}window['onload']=function(){initTheme();const _0x2feea4=localStorage['getItem'](STORAGE_KEY);const _0x18788f=document['getElementById']('login-view');const _0x2c457a=document['getElementById']('dashboard-access-view');if(_0x2feea4){const _0x1f9867=JSON['parse'](_0x2feea4);const _0x4b6308=new Date(_0x1f9867['expiry'])<=new Date();const _0x5086dd=!checkTimeTampering();if(_0x4b6308){_0x2c457a['classList']['add']('hidden');_0x18788f['classList']['remove']('hidden');localStorage['removeItem'](STORAGE_KEY);}else if(_0x5086dd){alert('⚠️\x20Sécurité\x20:\x20La\x20date\x20de\x20votre\x20système\x20a\x20été\x20modifiée.\x20Veuillez\x20rétablir\x20l\x27heure\x20correcte\x20ou\x20contacter\x20l\x27administrateur.');localStorage['removeItem'](STORAGE_KEY);_0x2c457a['classList']['add']('hidden');_0x18788f['classList']['remove']('hidden');}else{_0x2c457a['classList']['remove']('hidden');_0x18788f['classList']['add']('hidden');document['getElementById']('user-status')['classList']['remove']('hidden');updateLicenseUI();}}else{_0x2c457a['classList']['add']('hidden');_0x18788f['classList']['remove']('hidden');}};
+
+</script>
+
+</body>
+</html>

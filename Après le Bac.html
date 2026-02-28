@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bac D : Les débouchés Paramédicaux - Académie de l'Orientation</title>
+    
+    <!-- Polices & Icônes -->
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- VARIABLES --- */
+        :root {
+            --violet-profond: #4A148C;
+            --bleu-principal: #1565C0;
+            --bleu-clair: #42A5F5;
+            --vert-medical: #1565C0; /* Une touche de vert pour le médical */
+            --blanc: #FFFFFF;
+            --gris-bg: #F4F6F8;
+            --texte-fonce: #2c3e50;
+            --font-title: 'Poppins', sans-serif;
+            --font-body: 'Open Sans', sans-serif;
+            --container-width: 1100px;
+            --radius: 12px;
+            --shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font-body); background-color: var(--gris-bg); color: var(--texte-fonce); line-height: 1.6; }
+        a { text-decoration: none; transition: 0.3s; }
+        ul { list-style: none; }
+
+        /* --- HEADER --- */
+        header {
+            background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 15px 0; position: sticky; top: 0; z-index: 1000;
+        }
+        .header-content { max-width: var(--container-width); margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: var(--font-title); font-weight: 700; color: var(--violet-profond); font-size: 1.3rem; display: flex; align-items: center; gap: 10px; }
+        .logo i { color: var(--bleu-principal); }
+        .back-link { color: var(--bleu-principal); font-weight: 600; font-size: 0.9rem; }
+        .back-link:hover { text-decoration: underline; }
+
+        /* --- HERO SECTION --- */
+        .hero-medical {
+            background: linear-gradient(135deg, var(--vert-medical), #004d40);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            border-radius: 0 0 50% 50% / 20px;
+            margin-bottom: 60px;
+        }
+        .hero-medical h1 { font-size: 2.5rem; margin-bottom: 15px; font-family: var(--font-title); }
+        .hero-medical p { font-size: 1.2rem; opacity: 0.9; max-width: 700px; margin: 0 auto; }
+        .badge-bac {
+            background: rgba(255,255,255,0.2); padding: 5px 15px; border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.4); display: inline-block; margin-bottom: 20px; font-weight: 600;
+        }
+
+        /* --- CONTAINER --- */
+        .container { max-width: var(--container-width); margin: 0 auto; padding: 0 20px; }
+
+        /* --- INTRO SECTION --- */
+        .intro-box {
+            background: white; padding: 40px; border-radius: var(--radius); box-shadow: var(--shadow);
+            text-align: center; margin-bottom: 60px; border-left: 5px solid var(--violet-profond);
+        }
+        .intro-box h2 { color: var(--violet-profond); margin-bottom: 20px; }
+        .intro-box p { font-size: 1.1rem; color: #555; max-width: 800px; margin: 0 auto; }
+
+        /* --- GRID DES FICHES MÉTIERS --- */
+        .jobs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+
+        .job-card {
+            background: white; border-radius: var(--radius); overflow: hidden;
+            box-shadow: var(--shadow); transition: transform 0.3s ease; border: 1px solid #e0e0e0;
+            display: flex; flex-direction: column;
+        }
+        .job-card:hover { transform: translateY(-8px); border-color: var(--bleu-clair); }
+
+        .job-header {
+            background: var(--gris-bg); padding: 25px; text-align: center;
+            border-bottom: 1px solid #eee; position: relative;
+        }
+        .job-icon {
+            font-size: 3rem; color: var(--bleu-principal); margin-bottom: 15px;
+            background: white; width: 80px; height: 80px; line-height: 80px; border-radius: 50%;
+            margin: 0 auto; box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .job-title { font-family: var(--font-title); font-size: 1.4rem; color: var(--violet-profond); font-weight: 700; }
+        
+        .duration-badge {
+            position: absolute; top: 15px; right: 15px;
+            background: var(--vert-medical); color: white; font-size: 0.8rem;
+            padding: 5px 12px; border-radius: 20px; font-weight: 600;
+        }
+
+        .job-body { padding: 25px; flex-grow: 1; }
+        .job-section { margin-bottom: 20px; }
+        .job-label { font-size: 0.85rem; text-transform: uppercase; color: #888; font-weight: 700; margin-bottom: 8px; display: block; }
+        .job-text { font-size: 0.95rem; color: #555; line-height: 1.6; }
+        .school-list li {
+            position: relative; padding-left: 15px; margin-bottom: 5px; font-size: 0.9rem; color: #555;
+        }
+        .school-list li::before {
+            content: '•'; color: var(--bleu-clair); position: absolute; left: 0; font-weight: bold;
+        }
+
+        /* --- COMPARAISON TABLE --- */
+        .comparison-section { margin-bottom: 80px; }
+        .comparison-table {
+            width: 100%; border-collapse: collapse; background: white; box-shadow: var(--shadow); border-radius: var(--radius); overflow: hidden;
+        }
+        .comparison-table th, .comparison-table td { padding: 20px; text-align: left; border-bottom: 1px solid #eee; }
+        .comparison-table th { background: var(--violet-profond); color: white; font-weight: 600; width: 30%; }
+        .comparison-table tr:last-child td { border-bottom: none; }
+        .comparison-table td { font-size: 1rem; }
+        .check-icon { color: var(--vert-medical); margin-right: 8px; }
+        .cross-icon { color: #e74c3c; margin-right: 8px; }
+
+        /* --- CTA FINAL --- */
+        .cta-section {
+            background: linear-gradient(to right, var(--violet-profond), #6a1b9a);
+            color: white; padding: 60px 20px; text-align: center; border-radius: var(--radius);
+            margin-bottom: 60px;
+        }
+        .cta-section h2 { color: white; margin-bottom: 20px; }
+        .btn-cta {
+            background: white; color: var(--violet-profond); padding: 15px 35px;
+            border-radius: 50px; font-weight: 700; font-size: 1.1rem; display: inline-block; margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .btn-cta:hover { background: #f0f0f0; transform: scale(1.05); }
+
+        /* --- FOOTER --- */
+        footer { text-align: center; padding: 40px; color: #777; font-size: 0.9rem; border-top: 1px solid #ddd; }
+
+        @media (max-width: 768px) {
+            .hero-medical h1 { font-size: 1.8rem; }
+            .intro-box { padding: 25px; }
+            .comparison-table th, .comparison-table td { padding: 15px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <a href="Accueil.html" class="logo">
+                <i class="fas fa-graduation-cap"></i> Académie de l'Orientation
+            </a>
+            <a href="Blog.html" class="back-link"><i class="fas fa-arrow-left"></i> Retour au Blog</a>
+        </div>
+    </header>
+
+    <!-- Hero Medical -->
+    <section class="hero-medical">
+        <div class="container">
+            <div class="badge-bac">Pour les titulaires d'un Bac D</div>
+            <h1>Et après le Bac D ?</h1>
+            <p>Vous avez un profil scientifique, mais la médecine ne vous tente pas ou les concours vous inquiètent ? Découvrez les opportunités passionnantes du secteur paramédical.</p>
+        </div>
+    </section>
+
+    <div class="container">
+        
+        <!-- Introduction -->
+        <div class="intro-box">
+            <h2>La Santé, ce n'est pas que la Médecine</h2>
+            <p>
+                Au Cameroun, le Bac D est souvent perçu comme le sésame unique pour la Faculté de Médecine (FMSB). C'est une erreur ! Le secteur de la santé est vaste et demande des mains compétentes en dehors des médecins. 
+                <br><br>
+                Les filières paramédicales offrent une <strong>insertion professionnelle rapide</strong>, une <strong>forte employabilité</strong> (notamment dans le privé et les ONG), et permettent d'exercer un métier de contact au service des patients.
+            </p>
+        </div>
+
+        <!-- Grille des Fiches Métiers -->
+        <h2 style="text-align: center; margin-bottom: 40px; color: var(--violet-profond); font-family: var(--font-title);">Les Fiches Métiers Accessibles</h2>
+        
+        <div class="jobs-grid">
+            
+            <!-- Fiche 1 : Infirmier -->
+            <div class="job-card">
+                <div class="job-header">
+                    <span class="duration-badge">3 Ans</span>
+                    <i class="fas fa-user-nurse job-icon"></i>
+                    <h3 class="job-title">Infirmier d'État</h3>
+                </div>
+                <div class="job-body">
+                    <div class="job-section">
+                        <span class="job-label">Le Métier</span>
+                        <p class="job-text">Colonne vertébrale des hôpitaux. Vous réalisez les soins de base, suivez l'évolution des patients et assistez les médecins.</p>
+                    </div>
+                 
+                </div>
+            </div>
+
+            <!-- Fiche 2 : Sage-femme -->
+            <div class="job-card">
+                <div class="job-header">
+                    <span class="duration-badge">3 Ans</span>
+                    <i class="fas fa-baby job-icon"></i>
+                    <h3 class="job-title">Sage-femme</h3>
+                </div>
+                <div class="job-body">
+                    <div class="job-section">
+                        <span class="job-label">Le Métier</span>
+                        <p class="job-text">Spécialiste de la grossesse et de l'accouchement. Vous assurez le suivi prénatal, la naissance et la rééducation post-natale.</p>
+                    </div>
+                  
+                </div>
+            </div>
+
+            <!-- Fiche 3 : Labo -->
+            <div class="job-card">
+                <div class="job-header">
+                    <span class="duration-badge">2 à 3 Ans</span>
+                    <i class="fas fa-vial job-icon"></i>
+                    <h3 class="job-title">Technicien de Labo</h3>
+                </div>
+                <div class="job-body">
+                    <div class="job-section">
+                        <span class="job-label">Le Métier</span>
+                        <p class="job-text">Analyse d'échantillons (sang, urine) pour aider au diagnostic. Travail de précision en coulisses.</p>
+                    </div>
+                  
+                </div>
+            </div>
+
+            <!-- Fiche 4 : Manipulateur Radio -->
+            <div class="job-card">
+                <div class="job-header">
+                    <span class="duration-badge">3 Ans</span>
+                    <i class="fas fa-x-ray job-icon"></i>
+                    <h3 class="job-title">Manipulateur Radio</h3>
+                </div>
+                <div class="job-body">
+                    <div class="job-section">
+                        <span class="job-label">Le Métier</span>
+                        <p class="job-text">Réalisation des examens d'imagerie (Radios, IRM, Scanner). Vous gérez les appareils et assurez la sécurité du patient.</p>
+                    </div>
+                   
+                </div>
+            </div>
+
+            <!-- Fiche 5 : Kinésithérapeute -->
+            <div class="job-card">
+                <div class="job-header">
+                    <span class="duration-badge">3 à 4 Ans</span>
+                    <i class="fas fa-walking job-icon"></i>
+                    <h3 class="job-title">Kinésithérapeute</h3>
+                </div>
+                <div class="job-body">
+                    <div class="job-section">
+                        <span class="job-label">Le Métier</span>
+                        <p class="job-text">Rééducation fonctionnelle (après accident, AVC), massages thérapeutiques et rééducation sportive.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fiche 6 : Nutritionniste -->
+            <div class="job-card">
+                <div class="job-header">
+                    <span class="duration-badge">3 Ans</span>
+                    <i class="fas fa-apple-alt job-icon"></i>
+                    <h3 class="job-title">Nutritionniste / Diététicien</h3>
+                </div>
+                <div class="job-body">
+                    <div class="job-section">
+                        <span class="job-label">Le Métier</span>
+                        <p class="job-text">Conseil alimentaire pour la santé (diabète, obésité) ou la performance sportive. De plus en plus demandé.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        
+            <div style="text-align: center; margin: 20px;">
+                    <h3 style="font : weight; color : blue">Envie de savoir où se faire former ?</h3>
+                    <h3>Télécharger la liste des écoles des métiers de la santé au Cameroun</h3>
+  
+  <!-- Option Bouton -->
+  <a href="pdf/LISTE_ECOLES_AGREES_MINSANTE_2025.pdf" target="_blank" 
+     style="display: inline-block; background-color: blue; color: white; padding: 15px 30px; text-decoration: none; font-weight: bold; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+    📥 Télécharger le PDF (PDF, 682 ko)
+  </a>
+  
+  <p style="font-size: 0.9em; color: #666; margin-top: 10px;">
+    (Clic droit > Enregistrer sous pour télécharger directement)
+  </p>
+</div>
+
+        <!-- Tableau Comparatif -->
+        <div class="comparison-section">
+            <h2 style="margin-bottom: 30px; font-family: var(--font-title); color: var(--violet-profond);">Pourquoi choisir le Paramédical ?</h2>
+            <table class="comparison-table">
+                <tr>
+                    <th> critère </th>
+                    <th>Filière Médecine (FMSB)</th>
+                    <th>Filières Paramédicales</th>
+                </tr>
+                <tr>
+                    <td><strong>Durée des études</strong></td>
+                    <td>7 ans minimum (Long)</td>
+                    <td><i class="fas fa-check check-icon"></i> 2 à 4 ans (Rapide)</td>
+                </tr>
+                <tr>
+                    <td><strong>Sélectivité</strong></td>
+                    <td>Concours très difficiles, très peu de places</td>
+                    <td><i class="fas fa-check check-icon"></i> Accessible via dossier ou concours moins sélectif</td>
+                </tr>
+                <tr>
+                    <td><strong>Insertion Pro</strong></td>
+                    <td>Praticien Hospitalier ou Privé (après thèse)</td>
+                    <td><i class="fas fa-check check-icon"></i> Embauché immédiatement (Hôpitaux, Cliniques, ONG)</td>
+                </tr>
+                <tr>
+                    <td><strong>Coût Formation</strong></td>
+                    <td>Accessible mais compétition féroce</td>
+                    <td><i class="fas fa-check check-icon"></i> Coût modéré dans le public, très formateur dans le privé</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- CTA -->
+        <div class="cta-section">
+            <h2>Toujours indécis sur votre orientation ?</h2>
+            <p style="max-width: 600px; margin: 0 auto 20px;">Ne passez pas à côté d'une carrière qui vous correspondrait parfaitement. Nos conseillers analysent votre profil scientifique pour trouver la voie santé idéale pour vous.</p>
+            <a href="Faire%20un%20bilan.html" class="btn-cta">Faire un Bilan d'Orientation</a>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Académie de l'Orientation. Tous droits réservés.</p>
+            <p style="font-size: 0.8rem; margin-top: 10px;">Guide à titre informatif. Renseignez-vous directement auprès des établissements pour les conditions d'admission exactes.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

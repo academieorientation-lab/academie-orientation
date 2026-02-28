@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mentions Légales | Académie de l'Orientation</title>
+    
+    <!-- Polices Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- VARIABLES --- */
+        :root {
+            --violet-deep: #3a0ca3;
+            --violet-neon: #7209b7;
+            --bleu-vif: #4361ee;
+            --bleu-neon: #4cc9f0;
+            --white: #ffffff;
+            --bg-body: #f8faff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --bg-card: #ffffff;
+        }
+
+        /* --- RESET --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.7;
+            display: flex; flex-direction: column; min-height: 100vh;
+        }
+
+        a { text-decoration: none; color: var(--bleu-vif); transition: 0.3s; }
+        a:hover { color: var(--violet-deep); text-decoration: underline; }
+
+        /* --- HEADER --- */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            padding: 1rem 0;
+            position: sticky; top: 0; z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1100px; margin: 0 auto; padding: 0 20px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .logo {
+            font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 1.4rem;
+            color: var(--violet-deep); display: flex; align-items: center; gap: 10px;
+        }
+        .logo i { color: var(--bleu-vif); }
+
+        .back-link {
+            font-size: 0.9rem; font-weight: 600; color: var(--text-muted);
+            display: flex; align-items: center; gap: 8px;
+        }
+        .back-link:hover { color: var(--violet-deep); text-decoration: none; }
+
+        /* --- MAIN CONTENT --- */
+        main {
+            flex: 1;
+            max-width: 900px; /* Largeur optimisée pour la lecture de texte juridique */
+            margin: 60px auto;
+            padding: 0 20px;
+            width: 100%;
+        }
+
+        h1 {
+            font-family: 'Outfit', sans-serif; font-size: 2.5rem;
+            color: var(--violet-deep); margin-bottom: 10px;
+        }
+
+        .update-date {
+            color: var(--text-muted); font-size: 0.9rem; margin-bottom: 40px; display: block;
+        }
+
+        /* --- LEGAL CARDS / SECTIONS --- */
+        .legal-section {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px rgba(58, 12, 163, 0.05);
+            border-left: 5px solid var(--bleu-vif);
+        }
+
+        .legal-section h2 {
+            font-size: 1.5rem; color: var(--text-main); margin-bottom: 20px;
+            display: flex; align-items: center; gap: 10px;
+        }
+        
+        .legal-section h2 i { color: var(--bleu-neon); font-size: 1.2rem; opacity: 0.8; }
+
+        .legal-section p, .legal-section ul { margin-bottom: 15px; color: #334155; }
+        
+        .legal-section ul {
+            padding-left: 20px; list-style-type: disc;
+        }
+        .legal-section li { margin-bottom: 8px; }
+
+        .info-box {
+            background-color: #f0f4ff;
+            border: 1px solid #e0e7ff;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            color: var(--violet-deep);
+            font-weight: 500;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #1e293b; color: #94a3b8; padding: 40px 0; text-align: center; margin-top: auto;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        .footer-content p { font-size: 0.9rem; }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            main { margin: 30px auto; }
+            h1 { font-size: 2rem; }
+            .legal-section { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Simplifiée -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-compass"></i> Académie
+            </a>
+            <a href="index.html" class="back-link">
+                <i class="fa-solid fa-arrow-left"></i> Retour à l'accueil
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <h1>Mentions Légales</h1>
+        <span class="update-date">Dernière mise à jour : Octobre 2023</span>
+
+        <!-- 1. Éditeur -->
+        <section class="legal-section">
+            <h2><i class="fa-solid fa-building"></i> Éditeur du site</h2>
+            <p>Le présent site est édité par :</p>
+            <div class="info-box">
+                <strong>Académie de l'Orientation</strong><br>
+                Association ou Entreprise (selon statut réel)<br>
+                Siège social : [Adresse complète, Ville, Pays]<br>
+                Email : contact@academie-orientation.com<br>
+                Téléphone : +237 XX XX XX XX
+            </div>
+            <p>
+                <strong>Responsable de la publication :</strong> Franck Essomba<br>
+                <strong>Numéro SIRET/SIREN :</strong> [Numéro d'immatriculation si applicable]
+            </p>
+        </section>
+
+        <!-- 2. Hébergement -->
+        <section class="legal-section">
+            <h2><i class="fa-solid fa-server"></i> Hébergement</h2>
+            <p>Le site est hébergé par :</p>
+            <div class="info-box">
+                <strong>[Nom de l'hébergeur, ex: OVH, AWS, GoDaddy]</strong><br>
+                [Adresse de l'hébergeur]<br>
+                Téléphone : [Numéro support]
+            </div>
+        </section>
+
+        <!-- 3. Propriété Intellectuelle -->
+        <section class="legal-section">
+            <h2><i class="fa-solid fa-copyright"></i> Propriété Intellectuelle</h2>
+            <p>
+                L'ensemble du contenu de ce site (textes, images, vidéos, logos, graphismes, structure, etc.) est protégé par le droit d'auteur et les traités internationaux relatifs à la propriété intellectuelle.
+            </p>
+            <p>
+                Toute reproduction, représentation, modification, publication, adaptation de tout ou partie des éléments du site, quel que soit le moyen ou le procédé utilisé, est interdite, sauf autorisation écrite préalable de l'Académie de l'Orientation.
+            </p>
+            <p>
+                Les marques "Académie de l'Orientation", "EMT-BOOST 2.0" et "OBAMA 2.0" sont des marques déposées. Toute exploitation non autorisée de ces marques constitue une contrefaçon passible de poursuites.
+            </p>
+        </section>
+
+        <!-- 4. Données Personnelles (RGPD) -->
+        <section class="legal-section">
+            <h2><i class="fa-solid fa-user-shield"></i> Protection des données personnelles (RGPD)</h2>
+            <p>
+                Conformément au Règlement Général sur la Protection des Données (RGPD) et à la Loi Camerounaise relative à la protection des données personnelles, l'Académie de l'Orientation s'engage à protéger vos informations.
+            </p>
+            <h3>Collecte des données</h3>
+            <p>Les données collectées (nom, email, numéro de téléphone) le sont uniquement dans le cadre de :</p>
+            <ul>
+                <li>La demande d'information via le formulaire de contact.</li>
+                <li>L'inscription à la newsletter.</li>
+                <li>L'inscription à nos programmes d'accompagnement.</li>
+            </ul>
+            <h3>Droits de l'utilisateur</h3>
+            <p>Vous disposez d'un droit d'accès, de rectification, de suppression et d'opposition au traitement de vos données. Pour exercer ces droits, contactez-nous à : <a href="mailto:contact@academie-orientation.com">contact@academie-orientation.com</a>.</p>
+        </section>
+
+        <!-- 5. Cookies -->
+        <section class="legal-section">
+            <h2><i class="fa-solid fa-cookie-bite"></i> Cookies</h2>
+            <p>
+                Ce site utilise des cookies destinés à améliorer votre expérience de navigation, à réaliser des statistiques de visite et à vous proposer des offres adaptées à vos centres d'intérêts.
+            </p>
+            <p>
+                Vous pouvez refuser l'utilisation de cookies en configurant les paramètres de votre navigateur internet. Toutefois, cela pourrait empêcher le bon fonctionnement de certaines fonctionnalités du site.
+            </p>
+        </section>
+
+        <!-- 6. Liens Hypertextes -->
+        <section class="legal-section">
+            <h2><i class="fa-solid fa-link"></i> Liens Hypertextes</h2>
+            <p>
+                Le site peut contenir des liens vers d'autres sites internet. L'Académie de l'Orientation ne dispose d'aucun moyen pour contrôler les sites en connexion avec ses sites internet. L'Académie ne répond pas de la disponibilité de tels sites et externes et ne garantit pas qu'elle sera approuvée.
+            </p>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content container">
+            <p>&copy; 2023 Académie de l'Orientation. Tous droits réservés.</p>
+            <div style="margin-top: 10px; font-size: 0.85rem;">
+                <a href="#" style="color: #94a3b8; margin: 0 10px;">Politique de Confidentialité</a> | 
+                <a href="#" style="color: #94a3b8; margin: 0 10px;">CGU</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

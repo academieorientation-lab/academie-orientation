@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Système Anglophone vs Francophone : Le Paradoxe du Choix | Académie de l'Orientation</title>
+    <meta name="description" content="GCE A/L ou Baccalauréat Français ? Guide comparatif pour aider les parents et élèves camerounais à choisir leur sous-système éducatif.">
+
+    <!-- Polices -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- VARIABLES --- */
+        :root {
+            --navy: #0f172a;
+            --blue-gce: #2563eb;    /* Bleu pour le système Anglophone */
+            --purple-bac: #7c3aed;  /* Violet pour le système Francophone */
+            --bg-body: #f8fafc;
+            --white: #ffffff;
+            --text-main: #1e293b;
+            --text-gray: #475569;
+            
+            --radius-xl: 20px;
+            --shadow-soft: 0 10px 30px -5px rgba(0, 0, 0, 0.05);
+        }
+
+        /* --- RESET --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.7;
+        }
+
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+
+        /* --- HEADER --- */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px); border-bottom: 1px solid #e2e8f0;
+            position: sticky; top: 0; z-index: 100;
+        }
+        .nav-container { max-width: 1200px; margin: 0 auto; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-weight: 800; font-size: 1.3rem; color: var(--navy); display: flex; align-items: center; gap: 8px; }
+        .btn-back { color: var(--text-gray); font-weight: 600; font-size: 0.9rem; display: flex; align-items: center; gap: 5px; transition: 0.2s; }
+        .btn-back:hover { color: var(--blue-gce); }
+
+        /* --- HERO --- */
+        .hero {
+            background-color: var(--navy);
+            color: white; padding: 100px 20px 80px; text-align: center;
+            background-image: linear-gradient(rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.8)), url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover; background-position: center;
+        }
+        .tag { background: rgba(255,255,255,0.15); padding: 5px 15px; border-radius: 50px; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px; display: inline-block; backdrop-filter: blur(5px); }
+        .hero h1 { font-size: 3rem; margin-bottom: 20px; line-height: 1.2; }
+        .hero p { font-size: 1.2rem; opacity: 0.9; max-width: 700px; margin: 0 auto; }
+
+        /* --- LAYOUT --- */
+        .content-grid {
+            max-width: 1200px; margin: -40px auto 80px; display: grid;
+            grid-template-columns: 2fr 1fr; gap: 40px; padding: 0 20px; position: relative; z-index: 10;
+        }
+
+        /* --- ARTICLE --- */
+        .article-card { background: white; padding: 50px; border-radius: var(--radius-xl); box-shadow: var(--shadow-soft); }
+        
+        .article-content p { margin-bottom: 25px; color: #334155; font-size: 1.1rem; }
+        .article-content h2 { font-size: 2rem; margin: 50px 0 25px; padding-bottom: 10px; border-bottom: 2px solid #e2e8f0; }
+        .article-content h3 { font-family: 'Inter', sans-serif; font-size: 1.4rem; margin: 40px 0 15px; font-weight: 700; }
+
+        /* --- COMPARISON SPLIT --- */
+        .comparison-box {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 40px 0;
+            border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+        .comp-side { padding: 40px; }
+        .comp-side.anglo { background: #eff6ff; border-top: 5px solid var(--blue-gce); }
+        .comp-side.franco { background: #f5f3ff; border-top: 5px solid var(--purple-bac); }
+
+        .comp-title { font-size: 1.5rem; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; font-family: 'Inter', sans-serif; font-weight: 800; }
+        .anglo .comp-title { color: var(--blue-gce); }
+        .franco .comp-title { color: var(--purple-bac); }
+        
+        .comp-desc { font-size: 0.95rem; color: var(--text-gray); margin-bottom: 25px; font-style: italic; }
+        
+        .comp-list li { margin-bottom: 12px; font-size: 0.95rem; display: flex; gap: 10px; align-items: flex-start; }
+        .comp-list i { margin-top: 4px; }
+        .anglo .comp-list i { color: var(--blue-gce); }
+        .franco .comp-list i { color: var(--purple-bac); }
+
+        /* --- IMAGE --- */
+        .img-container { width: 100%; height: 350px; border-radius: 12px; overflow: hidden; margin: 40px 0; position: relative; }
+        .img-container img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .img-container:hover img { transform: scale(1.05); }
+        .caption { text-align: center; font-size: 0.85rem; color: var(--text-gray); margin-top: 10px; }
+
+        /* --- SIDEBAR AUTHOR --- */
+        .author-widget {
+            background: white; padding: 30px; border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-soft); position: sticky; top: 100px;
+            text-align: center; height: fit-content;
+        }
+        .author-img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin: 0 auto 20px; border: 4px solid #f1f5f9; }
+        .author-name { font-size: 1.3rem; font-weight: 700; margin-bottom: 5px; }
+        .author-role { color: var(--text-gray); font-size: 0.9rem; margin-bottom: 20px; display: block; }
+        .author-bio { font-size: 0.9rem; color: #475569; margin-bottom: 25px; line-height: 1.6; }
+        
+        .btn-contact {
+            display: block; width: 100%; padding: 12px; border-radius: 8px;
+            background: var(--navy); color: white; font-weight: 600; transition: 0.3s;
+        }
+        .btn-contact:hover { background: var(--blue-gce); }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 900px) {
+            .content-grid { grid-template-columns: 1fr; margin-top: 0; }
+            .hero h1 { font-size: 2.2rem; }
+            .comparison-box { grid-template-columns: 1fr; }
+            .author-widget { position: static; margin-top: 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo"><i class="fa-solid fa-compass"></i> Académie</a>
+            <a href="Blog.html" class="btn-back"><i class="fa-solid fa-arrow-left"></i> Retour</a>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="tag">Système Éducatif</div>
+        <h1>Le paradoxe du choix :<br>Système Anglophone vs Francophone</h1>
+        <p>GCE A/L ou Baccalauréat ? Comment naviguer entre les deux sous-systèmes pour réussir.</p>
+    </section>
+
+    <div class="content-grid">
+        
+        <!-- Article Principal -->
+        <article class="article-card">
+            <div class="article-content">
+                <p class="lead" style="font-size: 1.3rem; color: #0f172a; font-weight: 500; margin-bottom: 30px;">
+                    Au Cameroun, le bilinguisme est une richesse, mais pour un parent ou un élève en classe de 3ème ou de Form 5, choisir son sous-système éducatif peut devenir un véritable casse-tête stratégique.
+                </p>
+
+                <p>C'est le moment de vérité. Faut-il privilégier le <strong>GCE A/L</strong> pour les opportunités internationales ou le <strong>Baccalauréat français</strong> pour l'intégration des grandes écoles locales ?</p>
+                <p>Il n'y a pas de mauvais choix, mais des choix adaptés à des projets différents. Pour vous aider à y voir plus clair, analysons les forces de chaque système.</p>
+
+                <h2>Le duel des systèmes</h2>
+                <div class="comparison-box">
+                    <!-- Côté Anglophone -->
+                    <div class="comp-side anglo">
+                        <div class="comp-title"><i class="fa-solid fa-graduation-cap"></i> GCE A/L (Anglophone)</div>
+                        <p class="comp-desc">Le modèle britannique, centré sur la spécialisation et l'autonomie.</p>
+                        <ul class="comp-list">
+                            <li><i class="fa-solid fa-check"></i> <span>Reconnu internationalement (USA, UK, Canada).</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span>Enseignement axé sur la recherche personnelle et le débat.</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span>Idéal pour les visées d'études à l'étranger.</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span>Pas de philosophie obligatoire au final.</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Côté Francophone -->
+                    <div class="comp-side franco">
+                        <div class="comp-title"><i class="fa-solid fa-school"></i> Baccalauréat (Francophone)</div>
+                        <p class="comp-desc">Le modèle français, centré sur la culture générale et l'esprit de synthèse.</p>
+                        <ul class="comp-list">
+                            <li><i class="fa-solid fa-check"></i> <span>Souvent requis pour les grandes écoles d'ingénieurs locales (ENSP).</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span>Formation très structurée et encadrée.</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span>Épreuve de philosophie qui forge l'esprit critique.</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span>Accès facilité aux universités d'État francophones.</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Photo d'illustration -->
+                <figure class="img-container">
+                    <img src="image/scolaire.jpeg" alt="Étudiants en bibliothèque">
+                    <figcaption class="caption">L'excellence académique existe dans les deux systèmes.</figcaption>
+                </figure>
+
+                <h3>La question de l'équivalence</h3>
+                <p>Contrairement aux idées reçues, l'équivalence est possible. Un élève du sous-système anglophone peut intégrer une école francophone et vice-versa, mais cela demande une préparation linguistique et parfois académique rigoureuse.</p>
+                <p>Le choix du système en classe de 3ème/Form 5 doit donc se faire en fonction de la <strong>langue de confort intellectuel</strong> de l'élève et de sa destination envisagée.</p>
+
+                <h3>Quelques conseils stratégiques</h3>
+                <div style="background: #f8fafc; padding: 25px; border-left: 4px solid var(--navy); border-radius: 4px; margin: 30px 0;">
+                    <p style="margin-bottom: 15px; font-weight: 700;">Si l'élève vise les Grandes Écoles camerounaises (FASA, ENSP, ENAM) :</p>
+                    <p>Le Baccalauréat français offre souvent une voie plus directe car les concours sont majoritairement conçus dans ce système. Cependant, les anglophones brillants y réussissent tout aussi bien.</p>
+                    <br>
+                    <p style="margin-bottom: 15px; font-weight: 700;">Si l'élève vise l'international (Bourses Commonwealth, USA, UK) :</p>
+                    <p>Le GCE A/L est un atout indéniable. Le format des examens et la pédagogie préparent mieux aux standards universitaires anglo-saxons (SAT, IELTS, TOEFL).</p>
+                </div>
+
+                <p>En résumé, ne choisissez pas le système par "snobisme" ou habitude. Choisissez celui qui permet à votre enfant d'exprimer son plein potentiel académique.</p>
+            </div>
+        </article>
+
+        <!-- Sidebar Auteur -->
+        <aside>
+            <div class="author-widget">
+                <img src="image/fje%202.png" alt="Franck Essomba" class="author-img">
+                <h3 class="author-name">Franck Joseph Essomba</h3>
+                <span class="author-role">Conseiller Principal d'Orientation</span>
+                <p class="author-bio">
+                    Spécialiste des systèmes éducatifs camerounais. J'accompagne les familles dans les choix stratégiques de parcours scolaires.
+                </p>
+                <a href="Contact.html" class="btn-contact">Contact</a>
+            </div>
+        </aside>
+
+    </div>
+
+</body>
+</html>

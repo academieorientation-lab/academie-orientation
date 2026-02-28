@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>À propos - Académie de l’Orientation</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        :root {
+            --violet-deep: #4c1d95;
+            --violet-soft: #8b5cf6;
+            --blue-primary: #2563eb;
+            --blue-hover: #1d4ed8;
+            --bg-body: #ffffff;
+            --bg-alt: #f8fafc;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --radius: 8px;
+            --shadow-subtle: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.7; font-size: 16px; -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3 { 
+            font-family: 'Playfair Display', serif; 
+            color: var(--violet-deep); font-weight: 700; line-height: 1.2;
+        }
+        p { color: var(--text-muted); margin-bottom: 1.5rem; }
+        a { text-decoration: none; color: inherit; transition: color 0.2s; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; border-radius: var(--radius); }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+        .section-padding { padding: 6rem 0; }
+        .text-center { text-align: center; }
+        .divider { width: 60px; height: 2px; background: var(--blue-primary); margin: 1.5rem auto; }
+
+        /* NAV */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000; padding: 1.2rem 0;
+        }
+        .nav-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo {
+            font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.4rem;
+            color: var(--violet-deep); display: flex; align-items: center; gap: 0.5rem;
+        }
+        .logo i { color: var(--blue-primary); font-size: 1.4rem; }
+        .nav-links { display: flex; gap: 2.5rem; }
+        .nav-links a { font-size: 0.95rem; font-weight: 500; color: var(--text-main); }
+        .nav-links a:hover { color: var(--blue-primary); }
+        .btn-nav {
+            background: var(--blue-primary); color: var(--white);
+            padding: 0.6rem 1.5rem; border-radius: var(--radius); font-weight: 500; font-size: 0.95rem;
+        }
+        .btn-nav:hover { background: var(--blue-hover); }
+
+        /* --- HERO SECTION AVEC IMAGE DE FOND --- */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            /* Image de fond */
+            background-image: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            position: relative; /* Nécessaire pour l'overlay */
+            color: #ffffff; /* Texte en blanc */
+        }
+
+        /* Overlay (Filtre violet/bleu pour lisibilité) */
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, rgba(76, 29, 149, 0.85), rgba(30, 58, 138, 0.75));
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative; z-index: 2; /* Au-dessus de l'overlay */
+            max-width: 800px;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem; margin-bottom: 1.5rem; letter-spacing: -0.02em;
+            color: #ffffff; /* Force le blanc */
+        }
+        
+        .hero p {
+            font-size: 1.25rem; color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2.5rem; max-width: 600px;
+        }
+        
+        .btn-hero {
+            display: inline-block; background: var(--white); color: var(--violet-deep);
+            padding: 1rem 2rem; border-radius: var(--radius); font-weight: 600;
+            border: 2px solid var(--white);
+            transition: 0.3s;
+        }
+        .btn-hero:hover { 
+            background: transparent; 
+            color: var(--white); 
+        }
+
+        /* GRID */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+
+        /* CARDS */
+        .card {
+            background: var(--bg-body); padding: 2.5rem;
+            border: 1px solid var(--border-color); border-radius: var(--radius);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card:hover { transform: translateY(-2px); box-shadow: var(--shadow-subtle); border-color: var(--violet-soft); }
+        .card h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+
+        /* FOUNDER */
+        .founder-card {
+            display: grid; grid-template-columns: 1fr 1.2fr;
+            background: var(--bg-body); border: 1px solid var(--border-color);
+            border-radius: var(--radius); overflow: hidden;
+        }
+        .founder-img {
+            background: url('https://images.unsplash.com/photo-1542903660-eedba2cda473?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80') center/cover no-repeat;
+            min-height: 400px; filter: grayscale(20%);
+        }
+        .founder-info { padding: 3rem; }
+        .founder-role {
+            color: var(--blue-primary); font-size: 0.85rem; text-transform: uppercase;
+            letter-spacing: 1px; font-weight: 600; margin-bottom: 1rem; display: block;
+        }
+
+        /* MISSION */
+        .mission-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem; margin-top: 3rem; }
+        .mission-item {
+            padding: 2rem; background: var(--bg-alt); border-radius: var(--radius);
+            border: 1px solid transparent;
+        }
+        .mission-item:hover { border-color: var(--violet-soft); background: var(--bg-body); }
+        .icon-simple { font-size: 2rem; color: var(--violet-deep); margin-bottom: 1rem; display: block; }
+
+        /* IMPACT */
+        .impact-section { background: var(--bg-alt); }
+        .stats-grid { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 3rem; margin-top: 3rem; text-align: center; }
+        .stat-number {
+            font-family: 'Playfair Display', serif; font-size: 3rem; color: var(--blue-primary);
+            font-weight: 700; line-height: 1; display: block;
+        }
+        .stat-label { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-top: 0.5rem; }
+
+        /* INNOVATION */
+        .innovation-wrapper {
+            background: var(--bg-body); border: 1px solid var(--border-color);
+            padding: 0; border-radius: var(--radius);
+            display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+            align-items: center; overflow: hidden; box-shadow: var(--shadow-subtle);
+        }
+        .innovation-text { padding: 3rem; }
+        .innovation-img-container {
+            position: relative; height: 100%; min-height: 400px; background: #eee;
+        }
+        .innovation-img-container img {
+            width: 100%; height: 100%; object-fit: cover; border-radius: 0;
+        }
+        .tech-list li { margin-bottom: 1rem; display: flex; align-items: center; gap: 10px; color: var(--text-main); }
+        .tech-list i { color: var(--violet-soft); }
+
+        /* VALUES */
+        .values-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 2rem; }
+        .value-item {
+            padding: 0.8rem 1.5rem; background: var(--bg-alt); border: 1px solid var(--border-color);
+            border-radius: 50px; color: var(--violet-deep); font-weight: 500; font-size: 0.95rem;
+            display: flex; align-items: center; gap: 0.5rem;
+        }
+
+        /* QUOTE */
+        .quote-block { background: var(--violet-deep); color: var(--white); text-align: center; padding: 5rem 2rem; }
+        .quote-text {
+            font-family: 'Playfair Display', serif; font-size: 2rem; font-style: italic;
+            max-width: 800px; margin: 0 auto 1.5rem; line-height: 1.4;
+        }
+
+        /* CONTACT */
+        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+        .contact-card { text-align: center; padding: 2rem; border: 1px solid var(--border-color); border-radius: var(--radius); }
+        .contact-card h4 { color: var(--violet-deep); font-size: 1.1rem; margin-bottom: 0.5rem; }
+
+        /* FOOTER */
+        footer { background: var(--bg-body); border-top: 1px solid var(--border-color); padding: 3rem 0; text-align: center; font-size: 0.9rem; color: var(--text-muted); }
+
+        /* ANIMATIONS */
+        .reveal { opacity: 0; transform: translateY(20px); transition: all 0.6s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .grid-2, .founder-card, .innovation-wrapper { grid-template-columns: 1fr; }
+            .innovation-img-container { min-height: 250px; order: -1; }
+            .founder-img { min-height: 250px; order: -1; }
+            .founder-info { padding: 2rem; }
+            .nav-links { display: none; }
+            .stats-grid { flex-direction: column; gap: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="container nav-content">
+            <div class="logo">
+                <i class="ph-fill ph-compass"></i>
+                Académie de l’Orientation
+            </div>
+            <div class="nav-links">
+                
+                <a href="Accueil.html" target="_blank">Accueil</a>
+                <a href="#about">Vision</a>
+                <a href="#mission">Mission</a>
+                <a href="#innovation">Digital</a>
+                <a href="#contact" class="btn-nav">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO AVEC IMAGE DE FOND -->
+    <header class="hero">
+        <div class="container hero-content reveal">
+            <h1>Former les choix.<br>Structurer les destins.</h1>
+            <p>L'orientation ne doit plus être une improvisation, mais une décision stratégique fondée sur des données fiables et une compréhension lucide du marché.</p>
+            <a href="#about" class="btn-hero" style="font-size:20px">Découvrir notre vision</a>
+        </div>
+    </header>
+
+    <!-- ABOUT -->
+    <section id="about" class="section-padding">
+        <div class="container">
+            <div class="grid-2">
+                <div class="reveal">
+                    <h2>Le constat</h2>
+                    <div class="divider" style="margin: 1rem 0 2rem 0;"></div>
+                    <p>Au Cameroun, des milliers de jeunes s’engagent chaque année dans des parcours académiques sans visibilité claire sur les débouchés réels.</p>
+                    <p>Ce phénomène d’errance scolaire engendre découragement, pertes financières et inadéquation formation–emploi. L'orientation doit redevenir une science précise.</p>
+                </div>
+                <div class="reveal">
+                    <img src="image/%C3%A9l%C3%A8ve.jpeg" alt="Étudiants">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOUNDER -->
+    <section class="section-padding" style="background: var(--bg-alt);">
+        <div class="container reveal">
+            <div class="founder-card">
+                <div class="founder"><img src="image/WhatsApp%20Image%202026-02-28%20at%2014.55.43.jpeg" alt="Étudiants"></div>
+                <div class="founder-info">
+                    <span class="founder-role">Fondateur</span>
+                    <h2 style="margin-bottom: 1rem;">Franck Joseph Essomba</h2>
+                    <p style="margin-bottom: 1.5rem;">Innovateur éducatif et Conseiller d'Orientation | CEO de l’Académie de l’Orientation</p>
+                    <p>Conseiller Principal d'Orientation passionné par la digitalisation et l'innovation pédagogique. Auteur et concepteur du programme DIGISOC. Alliant expertise psychométrique, sens du service public et innovation numérique, je transforme l'orientation scolaire pour qu'elle soit rapide, précise et inclusive.</p>
+                    
+                    <p>Je veux déployer des solutions innovantes pour moderniser l'orientation scolaire à l'échelle nationale voire sous régionale. <br><br> Je veux digitaliser les tests d'orientation scolaire pour rendre l'évaluation plus rapide, plus fiable et plus accessible à chaque élève, même dans les zones reculées.</p>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MISSION -->
+    <section id="mission" class="section-padding">
+        <div class="container">
+            <div class="text-center reveal">
+                <h2>Notre Mission</h2>
+                <div class="divider"></div>
+                <p style="max-width: 600px; margin: 0 auto;">Nous œuvrons à transformer l'orientation en un levier de développement.</p>
+            </div>
+            
+            <div class="mission-grid">
+                <div class="mission-item reveal">
+                    <i class="ph-fill ph-target icon-simple"></i>
+                    <h3>Réduire l'errance</h3>
+                    <p>Diminuer les réorientations tardives et les parcours sans issue.</p>
+                </div>
+                <div class="mission-item reveal">
+                    <i class="ph-fill ph-chart-bar icon-simple"></i>
+                    <h3>Information Fiable</h3>
+                    <p>Mettre à disposition des données vérifiées sur les métiers.</p>
+                </div>
+                <div class="mission-item reveal">
+                    <i class="ph-fill ph-path icon-simple"></i>
+                    <h3>Passerelles</h3>
+                    <p>Clarifier les liens entre formations et débouchés réels.</p>
+                </div>
+                <div class="mission-item reveal">
+                    <i class="ph-fill ph-briefcase icon-simple"></i>
+                    <h3>Employabilité</h3>
+                    <p>Accompagner les jeunes vers une insertion durable.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- IMPACT -->
+    <section id="impact" class="section-padding impact-section">
+        <div class="container">
+            <div class="text-center reveal">
+                <h2>Un Impact Mesurable</h2>
+                <div class="divider"></div>
+            </div>
+            
+            <div class="stats-grid reveal">
+                <div>
+                    <span class="stat-number" data-target="18000">0</span>
+                    <span class="stat-label">Jeunes Engagés</span>
+                </div>
+                <div>
+                    <span class="stat-number" data-target="4">0</span>
+                    <span class="stat-label">Piliers Ciblés</span>
+                </div>
+                <div>
+                    <span class="stat-number" data-target="100">0</span>
+                    <span class="stat-label">%</span>
+                    <span class="stat-label">Optimisation</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INNOVATION -->
+    <section id="innovation" class="section-padding">
+        <div class="container reveal">
+            <div class="innovation-wrapper">
+                <div class="innovation-text">
+                    <h2>Innovation & Digitalisation</h2>
+                    <div class="divider" style="margin: 1rem 0 2rem 0;"></div>
+                    <p style="margin-bottom: 2rem;">Nous digitalisons les tests d’orientation pour l'accessibilité et la précision. Cette transformation positionne l'Académie comme un pionnier dans la modernisation de l'orientation en Afrique centrale.</p>
+                    <ul class="tech-list">
+                        <li><i class="ph-fill ph-check-circle"></i> Évaluations rapides et fiables</li>
+                        <li><i class="ph-fill ph-check-circle"></i> Accessibilité zones reculées</li>
+                        <li><i class="ph-fill ph-check-circle"></i> Données stratégiques pour décideurs</li>
+                        <li><i class="ph-fill ph-check-circle"></i> Accompagnement personnalisé à grande échelle</li>
+                    </ul>
+                </div>
+                <div class="innovation-img-container">
+                    <img src="image/valley.jpg" alt="Innovation Digitale">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VALUES -->
+    <section class="section-padding" style="background: var(--bg-alt);">
+        <div class="container text-center reveal">
+            <h2>Nos Valeurs Fondatrices</h2>
+            <div class="values-list">
+                <div class="value-item"><i class="ph-fill ph-check"></i> Rigueur</div>
+                <div class="value-item"><i class="ph-fill ph-eye"></i> Clarté</div>
+                <div class="value-item"><i class="ph-fill ph-heart"></i> Impact Social</div>
+                <div class="value-item"><i class="ph-fill ph-users"></i> Responsabilité</div>
+                <div class="value-item"><i class="ph-fill ph-star"></i> Excellence</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUOTE -->
+    <section class="quote-block reveal">
+        <div class="container">
+            <p class="quote-text" style="color : white">"Un pays ne se développe pas uniquement par ses infrastructures. Il se développe par la qualité des décisions prises par sa jeunesse."</p>
+            <p style="color : white" class="quote-author">En structurant l’orientation, nous structurons l’avenir.</p>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section-padding">
+        <div class="container text-center reveal">
+            <h2>Contactez-nous</h2>
+            <div class="divider"></div>
+            <p>Prêt à structurer votre avenir ?</p>
+            
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <h4>Franck Joseph Essomba</h4>
+                    <p>Fondateur Académie de l'Orientation</p>
+                </div>
+                <div class="contact-card">
+                    <h4>Téléphone / WhatsApp</h4>
+                    <p>695 000 382 / 675 550 430</p>
+                </div>
+                <div class="contact-card">
+                    <h4>Email</h4>
+                    <p>academieorientation@gmail.com</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Académie de l’Orientation. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script>
+        const reveals = document.querySelectorAll('.reveal');
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            reveals.forEach((el) => {
+                const top = el.getBoundingClientRect().top;
+                if (top < windowHeight - 50) el.classList.add('active');
+            });
+        };
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll();
+
+        const counters = document.querySelectorAll('.stat-number');
+        let started = false;
+        const startCounters = () => {
+            const section = document.getElementById('impact');
+            const top = section.getBoundingClientRect().top;
+            if (top < window.innerHeight - 50 && !started) {
+                started = true;
+                counters.forEach(counter => {
+                    const target = +counter.getAttribute('data-target');
+                    const duration = 2000;
+                    const increment = target / (duration / 16);
+                    let current = 0;
+                    const update = () => {
+                        current += increment;
+                        if (current < target) {
+                            counter.innerText = Math.ceil(current).toLocaleString();
+                            requestAnimationFrame(update);
+                        } else {
+                            counter.innerText = target.toLocaleString() + (target === 18000 ? "+" : "");
+                        }
+                    };
+                    update();
+                });
+            }
+        };
+        window.addEventListener('scroll', startCounters);
+    </script>
+</body>
+</html>

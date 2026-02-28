@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>À propos de Franck Essomba | Académie de l'Orientation</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- VARIABLES --- */
+        :root {
+            --violet-deep: #3a0ca3;
+            --violet-light: #7209b7;
+            --blue-primary: #4361ee;
+            --blue-neon: #4cc9f0;
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+            --text-dark: #0f172a;
+            --text-gray: #64748b;
+            
+            --gradient-main: linear-gradient(135deg, var(--violet-deep) 0%, var(--blue-primary) 100%);
+            --gradient-text: linear-gradient(to right, var(--violet-deep), var(--blue-neon));
+            --shadow-card: 0 10px 30px -5px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 20px 40px -5px rgba(67, 97, 238, 0.2);
+            --radius: 20px;
+        }
+
+        /* --- RESET --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 { font-family: 'Outfit', sans-serif; font-weight: 700; line-height: 1.2; }
+        a { text-decoration: none; transition: 0.3s; }
+        img { max-width: 100%; display: block; border-radius: var(--radius); }
+
+        /* --- HEADER --- */
+        header {
+            position: absolute; top: 0; left: 0; width: 100%; z-index: 100;
+            padding: 20px 0;
+        }
+        .nav-container {
+            max-width: 1200px; margin: 0 auto; padding: 0 20px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .logo {
+            font-size: 1.5rem; font-weight: 800; color: white; display: flex; align-items: center; gap: 10px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        
+        .btn-header {
+            background: rgba(255,255,255,0.2); backdrop-filter: blur(10px);
+            color: white; padding: 10px 24px; border-radius: 50px; border: 1px solid rgba(255,255,255,0.3);
+            font-weight: 600; font-size: 0.9rem;
+        }
+        .btn-header:hover { background: white; color: var(--violet-deep); }
+
+        /* --- HERO SECTION (Avec Image de Fond) --- */
+        .hero {
+            position: relative;
+            min-height: 85vh;
+            display: flex; align-items: center; justify-content: center;
+            background-image: url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover; background-position: center;
+            color: white; text-align: center;
+        }
+        
+        /* Overlay sombre/violet */
+        .hero::before {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.8) 0%, rgba(58, 12, 163, 0.7) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative; z-index: 2; max-width: 900px; padding: 0 20px;
+            animation: fadeIn Up 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem; margin-bottom: 20px; letter-spacing: -1px;
+        }
+        .hero h1 span {
+            background: linear-gradient(to right, #fff, var(--blue-neon));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .hero p { font-size: 1.25rem; opacity: 0.9; margin-bottom: 40px; font-weight: 300; }
+
+        /* --- INTRO GRID (Plus Dense) --- */
+        .container { max-width: 1200px; margin: 0 auto; padding: 80px 20px; }
+
+        .intro-layout {
+            display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 50px; align-items: start;
+        }
+
+        .intro-text h2 { font-size: 2.5rem; color: var(--violet-deep); margin-bottom: 25px; }
+        .intro-text p { font-size: 1.1rem; color: var(--text-gray); margin-bottom: 20px; }
+        
+        .stats-grid {
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;
+        }
+        .stat-box {
+            background: white; padding: 30px; border-radius: 16px;
+            box-shadow: var(--shadow-card); border: 1px solid #e2e8f0;
+            transition: 0.3s; text-align: center;
+        }
+        .stat-box:hover { transform: translateY(-5px); border-color: var(--blue-primary); }
+        .stat-box i { font-size: 2rem; color: var(--blue-primary); margin-bottom: 15px; }
+        .stat-box h4 { font-size: 1.5rem; color: var(--text-dark); margin-bottom: 5px; }
+        .stat-box span { font-size: 0.85rem; text-transform: uppercase; color: var(--text-gray); letter-spacing: 1px; }
+
+        /* --- SPOTLIGHT SECTION --- */
+        .spotlight-wrapper {
+            background: white; padding: 80px; border-radius: 30px;
+            box-shadow: var(--shadow-card); margin-top: -80px; /* Chevauchement */
+            position: relative; z-index: 10; text-align: center;
+            display: flex; flex-direction: column; align-items: center;
+        }
+
+        .profile-frame {
+            width: 300px; height: 300px; margin: 0 auto 30px; position: relative;
+        }
+        .profile-glow {
+            position: absolute; inset: -20px; border-radius: 50%;
+            background: var(--gradient-main); filter: blur(30px); opacity: 0.4; z-index: 0;
+        }
+        .profile-img {
+            width: 100%; height: 100%; object-fit: cover; border-radius: 50%;
+            border: 6px solid white; position: relative; z-index: 1;
+            box-shadow: 0 20px 50px rgba(58, 12, 163, 0.25);
+        }
+        
+        .quote {
+            font-size: 1.4rem; font-style: italic; color: var(--text-dark);
+            max-width: 700px; margin-bottom: 10px; position: relative;
+        }
+        .quote::before { content: '"'; font-size: 4rem; color: var(--blue-neon); opacity: 0.3; position: absolute; top: -30px; left: -30px; font-family: serif; }
+
+        /* --- CARDS SECTION --- */
+        .cards-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 60px;
+        }
+        .feature-card {
+            background: white; padding: 40px; border-radius: 20px;
+            border: 1px solid #f1f5f9; transition: 0.3s; position: relative; overflow: hidden;
+        }
+        .feature-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-hover); }
+        
+        .feature-card::after {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 5px;
+            background: var(--gradient-main); opacity: 0; transition: 0.3s;
+        }
+        .feature-card:hover::after { opacity: 1; }
+
+        .icon-circle {
+            width: 60px; height: 60px; background: #eff6ff; color: var(--blue-primary);
+            border-radius: 16px; display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; margin-bottom: 25px; transition: 0.3s;
+        }
+        .feature-card:hover .icon-circle { background: var(--gradient-main); color: white; transform: rotate(-10deg); }
+
+        /* --- ENGAGEMENT SECTION (Dark) --- */
+        .engagement-block {
+            background: var(--text-dark); border-radius: 30px; overflow: hidden;
+            display: grid; grid-template-columns: 1fr 1fr; margin: 100px 0; position: relative;
+        }
+        .engagement-content { padding: 80px; color: white; position: relative; z-index: 2; }
+        .engagement-img { height: 100%; min-height: 400px; }
+        .engagement-img img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+
+        .stat-highlight {
+            display: flex; align-items: center; gap: 20px; background: rgba(255,255,255,0.1);
+            padding: 25px; border-radius: 16px; backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.1); margin-top: 30px;
+        }
+        .stat-highlight i { font-size: 2.5rem; color: var(--blue-neon); }
+        .stat-highlight strong { font-size: 2rem; display: block; line-height: 1; }
+
+        /* --- VISION --- */
+        .vision-section { text-align: center; max-width: 800px; margin: 0 auto 100px; }
+        .vision-pills { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin-top: 40px; }
+        .pill {
+            padding: 12px 30px; border-radius: 50px; background: white;
+            font-weight: 600; color: var(--violet-deep); box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0; transition: 0.3s;
+        }
+        .pill:hover { border-color: var(--blue-neon); color: var(--blue-primary); transform: translateY(-3px); }
+
+        /* --- FOOTER --- */
+        footer { background: white; padding: 40px 0; text-align: center; border-top: 1px solid #e2e8f0; }
+        
+        @media (max-width: 900px) {
+            .hero h1 { font-size: 2.5rem; }
+            .intro-layout, .engagement-block { grid-template-columns: 1fr; }
+            .engagement-img { height: 300px; order: -1; }
+            .spotlight-wrapper { padding: 40px 20px; margin-top: 0; border-radius: 20px 20px 0 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="Accueil.html" class="logo">
+                <i class="fa-solid fa-compass"></i> Académie de l'Orientation
+            </a>
+            <a href="https://wa.me/message/CKEO6FEKJKJ5K1" target="_blank" class="btn-header">
+                <i class="fa-brands fa-whatsapp"></i> Contacter Franck
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero avec Image de Fond -->
+    <section class="hero">
+        <div class="hero-content">
+            <span style="background: rgba(255,255,255,0.15); padding: 8px 16px; border-radius: 50px; font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px; display: inline-block; backdrop-filter: blur(5px); border: 1px solid rgba(255,255,255,0.2);">Portrait</span>
+            <h1>À propos de <br><span>Franck Joseph Essomba</span></h1>
+            <p>Entre sciences sociales, innovation digitale et engagement citoyen.</p>
+            <div style="margin-top: 30px;">
+                <a href="#intro" style="color: white; font-size: 1.5rem; animation: bounce 2s infinite;"><i class="fa-solid fa-chevron-down"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <main>
+        <!-- Section Introduction -->
+        <section id="intro" class="container">
+            <div class="intro-layout">
+                <div class="intro-text">
+                    <h2>Une approche singulière</h2>
+                    <p>Franck Joseph Essomba est un entrepreneur éducatif, conseiller principal d’orientation et spécialiste de la digitalisation des outils d’accompagnement.</p>
+                    <p>Titulaire d’un Master 2 en sociologie politique, il développe une vision unique qui combine compréhension des dynamiques sociales, innovation technologique et action de terrain.</p>
+                    <p style="color: var(--violet-deep); font-weight: 600; border-left: 4px solid var(--blue-neon); padding-left: 15px;">
+                        Sa conviction : Chaque individu doit pouvoir disposer d'outils clairs pour structurer ses choix.
+                    </p>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <h4>Master 2</h4>
+                        <span>Ingénierie Politique</span>
+                    </div>
+                    <div class="stat-box">
+                        <i class="fa-solid fa-user-tie"></i>
+                        <h4>CPO</h4>
+                        <span>Conseiller Orientation</span>
+                    </div>
+                    <div class="stat-box">
+                        <i class="fa-solid fa-laptop-code"></i>
+                        <h4>Digital</h4>
+                        <span>Innovation Éducative</span>
+                    </div>
+                    <div class="stat-box">
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+                        <h4>Social</h4>
+                        <span>Leadership Citoyen</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Photo Centrale (Chevauchement) -->
+        <section class="container">
+            <div class="spotlight-wrapper">
+                <div class="profile-frame">
+                    <div class="profile-glow"></div>
+                    <!-- Photo professionnelle de haute qualité -->
+                    <img src="image/fje%202.png" alt="Franck Essomba" class="profile-img">
+                </div>
+                <h3 style="font-size: 2rem; margin-bottom: 20px; color: var(--text-dark);">L'homme derrière la vision</h3>
+                <div class="quote">
+                    "Construire des outils, accompagner les trajectoires et mobiliser les énergies."
+                </div>
+            </div>
+        </section>
+
+        <!-- Cartes Thématiques -->
+        <section class="container">
+            <div class="cards-grid">
+                <article class="feature-card">
+                    <div class="icon-circle"><i class="fa-solid fa-book-open"></i></div>
+                    <h3>Socle Académique</h3>
+                    <p style="color: var(--text-gray); margin-top: 15px;">Formé en sociologie politique, Franck envisage l'orientation comme un processus stratégique, accompagnant élèves et familles vers des parcours ambitieux.</p>
+                </article>
+                <article class="feature-card">
+                    <div class="icon-circle"><i class="fa-solid fa-rocket"></i></div>
+                    <h3>Entrepreneur Digital</h3>
+                    <p style="color: var(--text-gray); margin-top: 15px;">CEO de OBAMA 2.0, il conçoit des stratégies de vente et valorise les offres. Son expertise renforce ses compétences en UX et produits numériques.</p>
+                </article>
+                <article class="feature-card">
+                    <div class="icon-circle"><i class="fa-solid fa-chalkboard-user"></i></div>
+                    <h3>Moderniser l'Orientation</h3>
+                    <p style="color: var(--text-gray); margin-top: 15px;">Fondateur de l'Académie, il lance EMT-BOOST 2.0, une solution numérique pour clarifier la méthode d'apprentissage et donner les clés de succès.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Engagement (Dark Mode Block) -->
+        <section class="container">
+            <div class="engagement-block">
+                <div class="engagement-content">
+                    <span style="color: var(--blue-neon); font-weight: 700; letter-spacing: 2px; text-transform: uppercase;">Engagement Citoyen</span>
+                    <h2 style="margin: 20px 0;">Leadership & Solidarité</h2>
+                    <p style="opacity: 0.8; margin-bottom: 30px;">Fondateur de <strong>Jeunesse Volontaire du Cameroun</strong>, Franck mobilise les énergies pour l'action solidaire. Son leadership s'est illustré durant la pandémie.</p>
+                    
+                    <div class="stat-highlight">
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+                        <div>
+                            <strong>4 Millions+</strong>
+                            <span style="font-size: 0.9rem; opacity: 0.8;">De dons collectés et distribués</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="engagement-img">
+                    <!-- Photo d'équipe/action solidaire de qualité -->
+                    <img src="image/jvc%20bikok.jpg" alt="Action solidaire Jeunesse Volontaire">
+                </div>
+            </div>
+        </section>
+
+        <!-- Vision -->
+        <section class="vision-section">
+            <h2 style="font-size: 2.5rem; color: var(--text-dark);">Démocratiser la stratégie</h2>
+            <p style="color: var(--text-gray); margin-top: 15px;">
+                Son ambition est de démocratiser l'accès à des outils stratégiques, faisant de la compréhension de soi un levier d'autonomisation majeur.
+            </p>
+            <div class="vision-pills">
+                <div class="pill"><i class="fa-solid fa-bolt" style="color: var(--blue-primary); margin-right: 8px;"></i> Transformation Digitale</div>
+                <div class="pill"><i class="fa-solid fa-bullseye" style="color: var(--blue-primary); margin-right: 8px;"></i> Accompagnement Stratégique</div>
+                <div class="pill"><i class="fa-solid fa-globe" style="color: var(--blue-primary); margin-right: 8px;"></i> Impact Social</div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container" style="padding: 0;">
+            <a href="Accueil.html" style="color: var(--text-gray); font-weight: 600;">&larr; Retour à l'Accueil</a>
+            <p style="margin-top: 20px; font-size: 0.85rem; color: #94a3b8;">&copy; 2026 Académie de l'Orientation.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

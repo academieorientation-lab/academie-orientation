@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le paradoxe du choix - Blog Académie de l'Orientation</title>
+    
+    <!-- Polices & Icônes -->
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- VARIABLES --- */
+        :root {
+            --violet-profond: #4A148C;
+            --bleu-principal: #1565C0;
+            --bleu-clair: #42A5F5;
+            --blanc: #FFFFFF;
+            --gris-bg: #F9FAFB;
+            --texte-fonce: #2c3e50;
+            --texte-gris: #5f6c7b;
+            --font-title: 'Poppins', sans-serif;
+            --font-body: 'Open Sans', sans-serif;
+            --container-width: 1200px;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            --radius: 8px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font-body); background-color: #f4f6f8; color: var(--texte-fonce); line-height: 1.7; }
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+        img { max-width: 100%; height: auto; display: block; border-radius: var(--radius); }
+
+        /* --- HEADER (Simplifié) --- */
+        header {
+            background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky; top: 0; z-index: 1000; padding: 12px 0; border-bottom: 3px solid var(--bleu-principal);
+        }
+        .header-content { max-width: var(--container-width); margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: var(--font-title); font-weight: 700; color: var(--violet-profond); font-size: 1.3rem; display: flex; align-items: center; gap: 10px; }
+        .logo i { color: var(--bleu-principal); font-size: 1.5rem; }
+        
+        .nav-menu { display: flex; gap: 25px; }
+        .nav-link { font-weight: 600; font-size: 0.9rem; color: #555; text-transform: uppercase; letter-spacing: 0.5px; }
+        .nav-link:hover, .nav-link.active { color: var(--bleu-principal); }
+        .btn-header { background: var(--violet-profond); color: white; padding: 8px 20px; border-radius: 4px; }
+        .btn-header:hover { background: var(--bleu-principal); }
+
+        /* --- BREADCRUMB (Fil d'ariane) --- */
+        .breadcrumb-bar {
+            background: white; padding: 15px 0; border-bottom: 1px solid #eee; margin-bottom: 40px;
+        }
+        .breadcrumb-content { max-width: var(--container-width); margin: 0 auto; padding: 0 20px; font-size: 0.9rem; color: #888; }
+        .breadcrumb-content a { color: var(--bleu-principal); font-weight: 600; }
+        .breadcrumb-content span { margin: 0 8px; color: #ccc; }
+
+        /* --- LAYOUT PRINCIPAL --- */
+        .container { max-width: var(--container-width); margin: 0 auto; padding: 0 20px; }
+        
+        .blog-grid {
+            display: grid;
+            grid-template-columns: 2.8fr 1fr; /* Colonne article large | Sidebar étroite */
+            gap: 50px;
+            margin-bottom: 80px;
+        }
+
+        /* --- STYLE ARTICLE COMPLET --- */
+        .article-full {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            margin-bottom: 60px;
+        }
+
+        /* Image Hero de l'article */
+        .article-hero-img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            border-radius: var(--radius) var(--radius) 0 0;
+        }
+
+        .article-content-wrapper { padding: 50px 60px; }
+
+        .article-meta-top {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 25px; padding-bottom: 20px; border-bottom: 1px solid #f0f0f0;
+            color: #777; font-size: 0.9rem;
+        }
+        .author-box { display: flex; align-items: center; gap: 10px; }
+        .author-avatar { width: 40px; height: 40px; border-radius: 50%; background: #eee; object-fit: cover; }
+        .meta-info span { margin-right: 15px; display: inline-flex; align-items: center; gap: 6px; }
+
+        .article-title-main {
+            font-family: var(--font-title); font-size: 2.5rem; color: var(--violet-profond);
+            line-height: 1.3; margin-bottom: 30px; font-weight: 700;
+        }
+
+        /* STYLE COLONNE DE TEXTE AVEC IMAGES WRAPPÉES */
+        .article-body {
+            max-width: 720px; /* Largeur lisible */
+            margin: 0 auto;
+            text-align: justify; /* Texte justifié */
+            color: #444;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .article-body p { margin-bottom: 25px; }
+        .article-body h3 { color: var(--bleu-principal); margin: 40px 0 20px; font-size: 1.4rem; }
+        
+        /* Lettrine (Première lettre) */
+        .article-body > p:first-of-type::first-letter {
+            float: left; font-size: 4rem; line-height: 0.8; padding-right: 12px; padding-top: 5px;
+            color: var(--violet-profond); font-family: var(--font-title); font-weight: 700;
+        }
+
+        /* Images intégrées */
+        .img-wrap-left {
+            float: left; margin: 0 30px 25px 0; width: 40%;
+            shape-outside: margin-box; /* Le texte contourne l'image */
+        }
+        .img-wrap-right {
+            float: right; margin: 0 0 25px 30px; width: 40%;
+            shape-outside: margin-box;
+        }
+        .img-caption {
+            font-size: 0.8rem; color: #888; font-style: italic; margin-top: 5px; text-align: center;
+        }
+        
+        .clearfix::after { content: ""; display: table; clear: both; }
+
+        /* Citation */
+        blockquote {
+            background: var(--gris-bg); border-left: 5px solid var(--bleu-clair);
+            margin: 40px 0; padding: 25px 30px; font-style: italic; font-size: 1.25rem;
+            color: #555; border-radius: 0 var(--radius) var(--radius) 0; position: relative;
+        }
+        blockquote::before {
+            content: '\f10d'; font-family: "Font Awesome 6 Free"; font-weight: 900;
+            position: absolute; top: -15px; left: 15px; background: white; color: var(--bleu-clair);
+            padding: 5px 10px; border-radius: 50%; font-size: 1.2rem;
+        }
+
+        /* --- SECTION AUTRES ARTICLES (GRID) --- */
+        .related-section { margin-top: 60px; }
+        .section-heading {
+            font-family: var(--font-title); font-size: 1.8rem; color: var(--violet-profond);
+            margin-bottom: 30px; position: relative; padding-left: 20px; border-left: 5px solid var(--bleu-principal);
+        }
+
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .related-card {
+            background: white; border-radius: var(--radius); overflow: hidden;
+            box-shadow: var(--shadow); transition: transform 0.3s; border: 1px solid #eee;
+        }
+        .related-card:hover { transform: translateY(-5px); }
+        .related-img { height: 180px; width: 100%; object-fit: cover; }
+        .related-content { padding: 20px; }
+        .related-tag { font-size: 0.75rem; color: var(--bleu-principal); text-transform: uppercase; font-weight: 700; margin-bottom: 10px; display: block; }
+        .related-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 10px; color: #333; line-height: 1.4; }
+        .read-more { color: var(--bleu-principal); font-weight: 600; font-size: 0.9rem; }
+
+        /* --- SIDEBAR --- */
+        .sidebar-widget { background: white; padding: 30px; border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 30px; border: 1px solid #eee; }
+        .widget-title { font-size: 1.1rem; color: var(--violet-profond); margin-bottom: 20px; font-weight: 700; border-bottom: 2px solid var(--gris-bg); padding-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+        .cat-list li { margin-bottom: 12px; border-bottom: 1px solid #f5f5f5; padding-bottom: 10px; display: flex; justify-content: space-between; }
+        .cat-list a:hover { color: var(--bleu-principal); padding-left: 5px; }
+        
+        .newsletter-box { background: linear-gradient(135deg, var(--bleu-principal), var(--violet-profond)); color: white; }
+        .newsletter-box .widget-title { color: white; border-color: rgba(255,255,255,0.2); }
+        .newsletter-input { width: 100%; padding: 12px; margin-bottom: 15px; border: none; border-radius: 4px; }
+        .btn-subscribe { width: 100%; background: white; color: var(--bleu-principal); border: none; padding: 12px; font-weight: 700; border-radius: 4px; cursor: pointer; transition: 0.3s; }
+        .btn-subscribe:hover { background: #f0f0f0; }
+
+        /* --- FOOTER --- */
+        footer { background: #222; color: white; padding: 60px 0 20px; margin-top: 80px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; max-width: var(--container-width); margin: 0 auto; padding: 0 20px; }
+        .footer-col h4 { color: white; margin-bottom: 20px; font-size: 1.2rem; }
+        .footer-col p { color: #aaa; font-size: 0.9rem; }
+        .socials a { display: inline-block; width: 35px; height: 35px; background: #333; color: white; text-align: center; line-height: 35px; border-radius: 50%; margin-right: 10px; }
+        .socials a:hover { background: var(--bleu-principal); }
+        .copyright { text-align: center; border-top: 1px solid #333; padding-top: 20px; margin-top: 40px; color: #666; font-size: 0.85rem; }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 900px) {
+            .blog-grid { grid-template-columns: 1fr; }
+            .article-content-wrapper { padding: 30px; }
+            .article-body { text-align: left; font-size: 1rem; }
+            .img-wrap-left, .img-wrap-right { float: none; width: 100%; margin: 0 0 20px 0; }
+            .article-title-main { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <a href="Accueil.html" class="logo">
+                <i class="fas fa-graduation-cap"></i> Académie de l'Orientation
+            </a>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="Accueil.html" class="nav-link">Accueil</a></li>
+                    <li><a href="Blog.html" class="nav-link active">Blog</a></li>
+                    <li><a href="Contact.html" class="nav-link btn-header">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Breadcrumb (Fil d'ariane) -->
+    <div class="breadcrumb-bar">
+        <div class="breadcrumb-content">
+            <a href="Accueil.html">Accueil</a> <span>/</span> <a href="Blog.html">Blog</a> <span>/</span> Système Éducatif
+        </div>
+    </div>
+
+    <!-- Conteneur Principal -->
+    <div class="container">
+        <div class="blog-grid">
+            
+            <!-- COLONNE GAUCHE : ARTICLE COMPLET + AUTRES ARTICLES -->
+            <main>
+                
+                <!-- 1. L'ARTICLE COMPLET -->
+                <article class="article-full">
+                    <!-- Image en bannière -->
+                    <img src="image/aca.jpeg" alt="Élèves au Cameroun" class="article-hero-img">
+                    
+                    <div class="article-content-wrapper">
+                        <!-- Méta-données -->
+                        <div class="article-meta-top">
+                            <div class="author-box">
+                                <div class="meta-info">
+                                    <span style="color: #333; font-weight: 700;">Franck Joseph ESSOMBA</span>
+                                    <span><i class="far fa-calendar"></i> 12 janvier 2026</span>
+                                </div>
+                            </div>
+                            <div class="share-icons">
+                                <i class="fab fa-facebook-f" style="margin: 0 10px; cursor: pointer; color: #3b5998;"></i>
+                                <i class="fab fa-whatsapp" style="margin: 0 10px; cursor: pointer; color: #25d366;"></i>
+                                <i class="fab fa-linkedin-in" style="margin: 0 10px; cursor: pointer; color: #0077b5;"></i>
+                            </div>
+                        </div>
+
+                        <!-- Titre -->
+                        <h1 class="article-title-main">Faut-il viser les concours ou le privé ?</h1>
+
+                        <!-- Corps du texte : Mise en page demandée -->
+                        <div class="article-body">
+                            
+                            <p>
+                                <em>Au moment de choisir leur orientation, beaucoup d’élèves camerounais se retrouvent face à une question décisive : faut-il tenter les concours des grandes écoles publiques ou s’inscrire directement dans le privé ?</em></p>
+
+<p>Ce choix, souvent présenté comme une simple préférence, est en réalité un arbitrage stratégique qui peut influencer plusieurs années de parcours académique et professionnel. Et contrairement aux idées reçues, il n’existe pas de réponse universelle. Il existe un choix adapté à chaque profil.
+                            </p>
+                          
+                            <!-- Image 1 : Alignée à GAUCHE avec texte autour -->
+                            <div class="img-wrap-left">
+                                <img src="image/La%20Voix%20du%20Savoir.jpg" alt="Bibliothèque">
+                                <div class="img-caption">Une question difficile à répondre...</div>
+                            </div>
+                            
+                           <h3 style="font-weight : bold">🎯 Le rêve des concours : prestige, coût réduit… mais incertitude</h3>
+
+                            <p>
+                               Les concours d’entrée dans des institutions comme l’École Normale Supérieure de Yaoundé, l’ENAM ou certaines écoles d’ingénieurs incarnent pour beaucoup l’excellence académique et la sécurité professionnelle.
+                            </p>
+                            
+                            <p>            
+                                Pourquoi les élèves y aspirent-ils ? Frais de formation souvent faibles, reconnaissance nationale, insertion professionnelle relativement structurée, sentiment de réussite sociale.                            
+                             </p>
+                            
+                             <div class="clearfix"></div> <!-- Pour nettoyer le float -->
+
+                            <h3>Mais cette voie comporte aussi une réalité souvent sous-estimée :</h3>
+
+                            <blockquote>
+                                "Préparer un concours demande du temps, de la discipline et parfois plusieurs tentatives. Pendant ce temps, certains camarades avancent déjà dans leur cursus.
+La vraie question n’est donc pas : le concours est-il bon ? Mais plutôt : suis-je prêt à investir dans l’incertitude ?"
+                            </blockquote>
+                            
+                            
+                            
+                            <h3 style="font-weight : bold">⚡ Le privé : rapidité, flexibilité… mais vigilance</h3>
+
+                            <p>
+                              Face à la sélectivité des concours, de nombreux élèves optent pour des établissements privés ou des filières universitaires accessibles par étude de dossier.
+                            </p>
+                            
+                            <p>            
+                               <strong>Cette option présente des avantages concrets :</strong> démarrage immédiat de la formation, diversité de filières, parcours parfois plus professionnalisants, possibilité de réorientation rapide.                        
+                             </p>
+                            
+                             <div class="clearfix"></div> <!-- Pour nettoyer le float -->
+
+                            <h3>Cependant, elle impose une vigilance essentielle :</h3>
+
+                            <blockquote>
+                                "Qualité pédagogique, reconnaissance des diplômes, encadrement, opportunités de stage… ces éléments doivent être examinés avec attention avant toute inscription. Le privé offre des opportunités réelles, mais il exige une posture d’acteur informé."
+                            </blockquote>
+
+
+                
+                            </ul>
+                            
+                        <h3>🧭 Le vrai enjeu : stratégie personnelle, pas opposition idéologique</h3>
+                        
+                            <p>
+                                Certains profils s’épanouissent dans la préparation compétitive et persévérante des concours. D’autres réussissent mieux dans des parcours progressifs, professionnalisants et flexibles. Il ne s'agit donc pas d'une opposition mais de mieux se comprendre et choisir en fonction des options réalistes disponibles.
+                            </p>
+
+                            <div class="clearfix"></div> <!-- Pour nettoyer le float -->
+
+                            <h3>🔎 Trois questions pour éclairer votre décision</h3>
+
+                            <blockquote>
+                                "Avant de trancher, prenez le temps de vous interroger :"
+                            </blockquote>
+
+                            <!-- Image 2 : Alignée à DROITE avec texte autour -->
+                            <div class="img-wrap-right">
+                                <img src="image/t%C3%A9l%C3%A9chargement%20(1).jpg" alt="Discussion orientation">
+                                <div class="img-caption">03 questions, 03 réponses : un parcours clair</div>
+                            </div>
+
+                            <ul>
+                                <li>1- Ai-je une motivation forte pour une école précise ou une profession réglementée ?</li>
+<small style="color: black; font-weight:bold">→ Si oui, le concours peut être incontournable.</small>
+
+<li>2- Suis-je prêt à accepter l’échec temporaire et à persévérer ?</li>
+<small style="color: black; font-weight:bold">→ Si non, une voie progressive peut être plus sécurisante.</small>
+
+<li>3- Ai-je identifié des établissements privés crédibles dans ma filière ?</li>
+<small style="color: black; font-weight:bold">→ Si oui, le privé devient une option stratégique.</small>
+                                
+                            </ul>
+                            </p>
+
+                    
+                    <h3>🚀 Et si la meilleure stratégie était hybride ?</h3>
+                   
+                            <p>
+                               De plus en plus d’élèves adoptent une approche pragmatique : <em> s’inscrire dans une formation accessible tout en préparant un concours.</em>
+
+Cette stratégie permet de :
+
+sécuriser un parcours,
+
+maintenir un projet ambitieux,
+
+réduire la pression liée au <em>« tout ou rien ».</em>
+
+Car au fond, la réussite ne dépend pas uniquement de la porte d’entrée dans l’enseignement supérieur.
+Elle dépend surtout de la trajectoire construite ensuite.
+
+Concours ou privé n’est pas un verdict.
+C’est un choix de stratégie dans votre parcours.
+
+Et la vraie question demeure : <strong>quelle option vous permettra d’avancer, d’apprendre et de vous projeter avec confiance ?</strong>
+                            </p>
+                            
+                    </div>
+                        
+                        <!-- Tags -->
+                        <div style="margin-top: 40px; padding-top: 20px; border-top: 1px solid #eee;">
+                            <span style="background: #e3f2fd; color: var(--bleu-principal); padding: 5px 12px; border-radius: 20px; font-size: 0.85rem; margin-right: 10px; display: inline-block;">#OrientationScolaire</span>
+                            <span style="background: #f3e5f5; color: var(--violet-profond); padding: 5px 12px; border-radius: 20px; font-size: 0.85rem; margin-right: 10px; display: inline-block;">#Bilinguisme</span>
+                            <span style="background: #e3f2fd; color: var(--bleu-principal); padding: 5px 12px; border-radius: 20px; font-size: 0.85rem; margin-right: 10px; display: inline-block;">#ParentsCameroun</span>
+                        </div>
+
+                    </div>
+                </article>
+
+
+                <!-- 2. SECTION AUTRES ARTICLES -->
+                <section class="related-section">
+                    <h3 class="section-heading">À lire également</h3>
+                    
+                    <div class="related-grid">
+                        <!-- Autre Article 1 -->
+                        <div class="related-card">
+                            <img src="https://picsum.photos/seed/medecine/600/400" alt="Santé" class="related-img">
+                            <div class="related-content">
+                                <span class="related-tag">Santé</span>
+                                <h4 class="related-title">Au-delà de la Médecine : Les métiers du paramédical</h4>
+                                <a href="m%C3%A9tiers%20du%20param%C3%A9dical.html" class="read-more">Lire l'article <i class="fas fa-arrow-right" style="font-size:0.8rem;"></i></a>
+                            </div>
+                        </div>
+
+                        <!-- Autre Article 2 -->
+                        <div class="related-card">
+                            <img src="https://picsum.photos/seed/tech/600/400" alt="Numérique" class="related-img">
+                            <div class="related-content">
+                                <span class="related-tag">Métiers</span>
+                                <h4 class="related-title">Silicon Mountain : Les opportunités du digital</h4>
+                                <a href="Silicon%20Mountain.html" class="read-more">Lire l'article <i class="fas fa-arrow-right" style="font-size:0.8rem;"></i></a>
+                            </div>
+                        </div>
+
+                        <!-- Autre Article 3 -->
+                        <div class="related-card">
+                            <img src="https://picsum.photos/seed/parents2/600/400" alt="Famille" class="related-img">
+                            <div class="related-content">
+                                <span class="related-tag">Conseils</span>
+                                <h4 class="related-title">L'entrepreneuriat étudiant : Se former pour créer son propre emploi</h4>
+                                <a href="entrepreneuriat%20%C3%A9tudiant.html" class="read-more">Lire l'article <i class="fas fa-arrow-right" style="font-size:0.8rem;"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+
+            <!-- SIDEBAR (Colonne Droite) -->
+            <aside>
+                <!-- Widget Recherche -->
+                <div class="sidebar-widget">
+                    <h4 class="widget-title"><i class="fas fa-search"></i> Rechercher</h4>
+                    <form>
+                        <input type="text" placeholder="Mots-clés..." style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+                    </form>
+                </div>
+
+                <!-- Widget Newsletter (Prioritaire) -->
+                <div class="sidebar-widget newsletter-box">
+                    <h4 class="widget-title"><i class="far fa-envelope"></i> Guide Gratuit</h4>
+                    <p style="margin-bottom: 15px; font-size: 0.9rem; opacity: 0.9;">Téléchargez notre guide sur les 10 filières qui recrutent au Cameroun.</p>
+                    <form>
+                        <input type="email" placeholder="Votre Email" class="newsletter-input">
+                        <button type="submit" class="btn-subscribe">Recevoir le PDF</button>
+                    </form>
+                </div>
+
+                <!-- Widget Catégories -->
+                <div class="sidebar-widget">
+                    <h4 class="widget-title"><i class="fas fa-folder-open"></i> Catégories</h4>
+                    <ul class="cat-list">
+                        <li><a href="#">Orientation Collège <span style="color:#999;">(5)</span></a></li>
+                        <li><a href="#">Bac & Probatoire <span style="color:#999;">(8)</span></a></li>
+                        <li><a href="#">Études Supérieures <span style="color:#999;">(12)</span></a></li>
+                        <li><a href="#">Métiers du Futur <span style="color:#999;">(6)</span></a></li>
+                    </ul>
+                </div>
+
+                <!-- Widget Articles Populaires -->
+                <div class="sidebar-widget">
+                    <h4 class="widget-title"><i class="fas fa-fire"></i> Populaires</h4>
+                    <div style="display: flex; gap: 15px; margin-bottom: 20px; align-items: center;">
+                        <img src="image/LOGO.png" style="width: 60px; height: 60px; border-radius: 4px;">
+                        <div>
+                            <a href="m%C3%A9thodologie%20en%205%20%C3%A9tapes.html" style="font-weight: 600; font-size: 0.9rem; color: #333; display: block; margin-bottom: 5px;">Académie de l'Orientation : Notre méthodologie en 5 étapes clés</a>
+                            <span style="font-size: 0.8rem; color: #999;">15 février 2026</span>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 15px; align-items: center;">
+                        <img src="https://picsum.photos/seed/stress/80/80" style="width: 60px; height: 60px; border-radius: 4px;">
+                        <div>
+                            <a href="entrepreneuriat%20%C3%A9tudiant.html" style="font-weight: 600; font-size: 0.9rem; color: #333; display: block; margin-bottom: 5px;">Entreprendre ou chômer : le choix raisonnable</a>
+                            <span style="font-size: 0.8rem; color: #999;">02 mars 2026</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <a href="#" class="logo" style="color: white; margin-bottom: 20px; display: inline-block;">
+                    <i class="fas fa-graduation-cap"></i> Académie de l'Orientation
+                </a>
+                <p>L'expertise pour guider vos enfants vers la réussite scolaire et professionnelle au Cameroun.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Liens Rapides</h4>
+                <ul style="line-height: 2;">
+                    <li><a href="Accueil.html" style="color: #aaa;">Accueil</a></li>
+                    <li><a href="Faire%20un%20bilan.html" style="color: #aaa;">Faire un bilan d'orientation</a></li>
+                    <li><a href="Blog.html" style="color: #aaa;">Blog</a></li>
+                    <li><a href="Contact.html" style="color: #aaa;">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <p><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i> Simbock, Yaoundé</p>
+                <p><i class="fas fa-phone" style="margin-right: 10px;"></i> +237 695 000 382</p>
+                <div class="socials" style="margin-top: 20px;">
+                    <a href="https://www.facebook.com/profile.php?id=100063670585787" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://whatsapp.com/channel/0029VbBDhF6EAKWGrhBiRE3I" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2023 Académie de l'Orientation. Tous droits réservés.
+        </div>
+    </footer>
+
+</body>
+</html>
+```

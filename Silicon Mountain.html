@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Silicon Mountain : La Nouvelle Donne | Académie de l'Orientation</title>
+    <!-- Polices Modernes -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- VARIABLES & THEME VIBRANT --- */
+        :root {
+            /* Palette demandée */
+            --violet-deep: #3a0ca3;
+            --violet-neon: #7209b7;
+            --bleu-vif: #4361ee;
+            --bleu-neon: #4cc9f0;
+            --white: #ffffff;
+            
+            /* UI Colors */
+            --bg-body: #f8faff;
+            --bg-card: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            
+            /* Effects */
+            --shadow-sm: 0 4px 6px -1px rgba(58, 12, 163, 0.1);
+            --shadow-lg: 0 20px 40px -5px rgba(58, 12, 163, 0.15);
+            --shadow-hover: 0 25px 50px -12px rgba(67, 97, 238, 0.25);
+            --gradient-main: linear-gradient(135deg, var(--violet-deep) 0%, var(--bleu-vif) 100%);
+            --gradient-glow: linear-gradient(to right, var(--bleu-neon), var(--violet-neon));
+            
+            --radius-xl: 24px;
+            --radius-lg: 16px;
+        }
+
+        /* --- RESET & BASE --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.7;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        a { text-decoration: none; transition: all 0.3s ease; }
+        ul { list-style: none; }
+
+        /* --- BACKGROUND AMBIANCE (Blobs) --- */
+        .bg-blob {
+            position: absolute; border-radius: 50%; filter: blur(90px); z-index: -1; opacity: 0.6;
+        }
+        .blob-1 { width: 400px; height: 400px; background: var(--bleu-vif); top: -100px; left: -100px; opacity: 0.15; }
+        .blob-2 { width: 500px; height: 500px; background: var(--violet-deep); bottom: 10%; right: -150px; opacity: 0.1; }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: rgba(255, 255, 255, 0.85); /* Fond blanc semi-transparent */
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1200px; margin: 0 auto; padding: 1rem 2rem;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .logo {
+            font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 1.4rem;
+            color: var(--violet-deep); display: flex; align-items: center; gap: 10px;
+        }
+        .logo i { color: var(--bleu-vif); font-size: 1.2rem; }
+
+        .nav-links { display: flex; gap: 2.5rem; }
+        .nav-links a {
+            font-weight: 600; color: var(--text-main); font-size: 0.95rem; position: relative;
+        }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px;
+            background: var(--gradient-glow); transition: width 0.3s;
+        }
+        .nav-links a:hover { color: var(--violet-deep); }
+        .nav-links a:hover::after { width: 100%; }
+
+        /* --- HERO SECTION AVEC IMAGE DE FOND --- */
+        .hero {
+            /* Image de fond immersive */
+            background-image: url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            
+            /* Overlay violet sombre pour la lisibilité */
+            position: relative;
+            padding: 200px 0 120px; 
+            text-align: center;
+            color: white;
+        }
+
+        /* Le filtre sombre par-dessus l'image */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            /* Dégradé violet sombre pour le contraste */
+            background: linear-gradient(180deg, rgba(10, 10, 30, 0.85) 0%, rgba(58, 12, 163, 0.7) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative; z-index: 2; /* Au-dessus de l'overlay */
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-tag {
+            display: inline-block; background: rgba(67, 97, 238, 0.25); /* Plus transparent pour le fond sombre */
+            color: var(--bleu-neon);
+            padding: 8px 20px; border-radius: 50px; font-weight: 700; font-size: 0.85rem;
+            text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 25px;
+            border: 1px solid rgba(76, 201, 240, 0.4);
+            backdrop-filter: blur(5px);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem; margin-bottom: 1.5rem; color: var(--white);
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        
+        /* Le titre a maintenant un dégradé blanc/bleu clair pour ressortir sur le fond sombre */
+        .hero h1 span {
+            background: linear-gradient(to right, #ffffff, var(--bleu-neon));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.25rem; color: rgba(255,255,255,0.9); max-width: 700px; margin: 0 auto 40px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .btn-cta {
+            display: inline-block; background: var(--gradient-main); color: white;
+            padding: 16px 40px; border-radius: 50px; font-weight: 600; font-size: 1.1rem;
+            box-shadow: 0 10px 25px rgba(67, 97, 238, 0.4);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .btn-cta:hover { transform: translateY(-3px); box-shadow: 0 15px 35px rgba(67, 97, 238, 0.5); }
+
+        /* --- CONTAINER --- */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* --- SECTION TITLES --- */
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 { font-size: 2.5rem; color: var(--violet-deep); margin-bottom: 15px; }
+        .section-header p { color: var(--text-muted); max-width: 600px; margin: 0 auto; }
+
+        /* --- INTRO STRIP --- */
+        .intro-strip {
+            background: white; border-radius: var(--radius-xl); padding: 40px;
+            box-shadow: var(--shadow-sm); margin-bottom: 100px; text-align: center;
+            border-top: 5px solid var(--violet-deep);
+        }
+        .intro-strip p { font-size: 1.2rem; color: var(--text-main); }
+        .intro-strip strong { color: var(--bleu-vif); }
+
+        /* --- METIERS GRID (Bento Style) --- */
+        .jobs-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px;
+            margin-bottom: 120px;
+        }
+
+        .job-card {
+            background: var(--bg-card); padding: 40px 30px; border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-sm); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,0.5);
+            display: flex; flex-direction: column; align-items: flex-start;
+        }
+
+        .job-card:hover {
+            transform: translateY(-10px); box-shadow: var(--shadow-hover);
+            border-color: transparent;
+        }
+
+        .job-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 5px;
+            background: var(--gradient-main); opacity: 0; transition: opacity 0.3s;
+        }
+        .job-card:hover::before { opacity: 1; }
+
+        .icon-wrapper {
+            width: 60px; height: 60px; background: #f0f4ff; border-radius: 14px;
+            display: flex; align-items: center; justify-content: center; margin-bottom: 20px;
+            color: var(--bleu-vif); font-size: 1.5rem; transition: 0.3s;
+        }
+        .job-card:hover .icon-wrapper {
+            background: var(--gradient-main); color: white; transform: rotate(-5deg);
+        }
+
+        .job-card h3 { font-size: 1.4rem; color: var(--text-main); margin-bottom: 10px; }
+        .job-card p { font-size: 0.95rem; color: var(--text-muted); line-height: 1.6; }
+
+        /* --- SILICON MOUNTAIN (Feature Split) --- */
+        .feature-split {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+            background: var(--bg-card); border-radius: var(--radius-xl); padding: 60px;
+            margin-bottom: 120px; box-shadow: var(--shadow-lg); position: relative; overflow: hidden;
+        }
+
+        .feature-content h2 { font-size: 2.2rem; color: var(--violet-deep); margin-bottom: 20px; }
+        .feature-content p { color: var(--text-muted); margin-bottom: 30px; }
+
+        .location-tag {
+            display: inline-flex; align-items: center; gap: 10px;
+            background: #f8fafc; padding: 12px 20px; border-radius: 12px;
+            margin-bottom: 15px; color: var(--violet-deep); font-weight: 600;
+            border: 1px solid #e2e8f0;
+        }
+        .location-tag i { color: var(--bleu-neon); }
+
+        .feature-image {
+            border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-lg);
+            position: relative; height: 100%; min-height: 400px;
+        }
+        .feature-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .feature-image:hover img { transform: scale(1.05); }
+
+        /* --- GUIDANCE (Dual Cards) --- */
+        .guidance-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 40px;
+            margin-bottom: 120px;
+        }
+
+        .guide-card {
+            background: white; padding: 40px; border-radius: var(--radius-xl);
+            border-left: 6px solid var(--violet-deep);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .guide-card h3 { font-size: 1.5rem; margin-bottom: 20px; display: flex; align-items: center; gap: 15px; }
+        .guide-card h3 i { color: var(--bleu-vif); background: #eff6ff; padding: 10px; border-radius: 10px; }
+
+        .guide-list li {
+            position: relative; padding-left: 30px; margin-bottom: 15px; color: var(--text-muted);
+        }
+        .guide-list li::before {
+            content: '\f00c'; font-family: 'Font Awesome 6 Free'; font-weight: 900;
+            position: absolute; left: 0; top: 4px; color: var(--bleu-neon);
+        }
+
+        /* --- CTA SECTION --- */
+        .cta-section {
+            background: var(--gradient-main); border-radius: var(--radius-xl);
+            padding: 80px 40px; text-align: center; color: white;
+            margin-bottom: 80px; box-shadow: 0 20px 50px rgba(58, 12, 163, 0.3);
+            position: relative; overflow: hidden;
+        }
+        
+        .cta-section::after {
+            content: ''; position: absolute; top: -50px; right: -50px; width: 200px; height: 200px;
+            background: rgba(255,255,255,0.1); border-radius: 50%;
+        }
+
+        .cta-section h2 { font-size: 2.5rem; margin-bottom: 20px; color: white; }
+        .cta-section p { font-size: 1.2rem; margin-bottom: 40px; opacity: 0.9; }
+        
+        .btn-white {
+            background: white; color: var(--violet-deep); padding: 15px 40px;
+            border-radius: 50px; font-weight: 700; font-size: 1.1rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .btn-white:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(0,0,0,0.2); }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--text-main); color: rgba(255,255,255,0.6); padding: 60px 0 30px; text-align: center;
+        }
+        .footer-logo { font-family: 'Outfit'; font-weight: 800; font-size: 1.5rem; color: white; margin-bottom: 20px; display: inline-block; }
+        .footer-links { display: flex; justify-content: center; gap: 30px; margin-bottom: 30px; }
+        .footer-links a { color: white; opacity: 0.8; }
+        .footer-links a:hover { color: var(--bleu-neon); opacity: 1; }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 900px) {
+            .hero h1 { font-size: 2.5rem; }
+            .feature-split { grid-template-columns: 1fr; padding: 40px; }
+            .feature-image { height: 300px; order: -1; }
+            .nav-links { display: none; } 
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Elements de fond -->
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-compass"></i> Académie
+            </a>
+            <ul class="nav-links">
+                <li><a href="Accueil.html" target="_blank">Accueil</a></li>
+                <li><a href="#metiers">Métiers</a></li>
+                <li><a href="#focus">Silicon Mountain</a></li>
+                <li><a href="#orientation">Orientation</a></li>
+            </ul>
+            <a href="Contact.html" class="btn-cta" style="padding: 10px 25px; font-size: 0.9rem;">S'inscrire</a>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section avec Image de Fond -->
+        <section class="hero">
+            <div class="hero-content">
+                <span class="hero-tag">Dossier Spécial 2026</span>
+                <h1>Métiers du Numérique &<br><span>Silicon Mountain</span></h1>
+                <p>De Buea à Yaoundé, découvrez la nouvelle donne économique qui redéfinit l'avenir professionnel au Cameroun.</p>
+                <a href="#metiers" class="btn-cta">Explorer les métiers</a>
+            </div>
+        </section>
+
+        <!-- Introduction -->
+        <section class="container">
+            <div class="intro-strip">
+                <p>
+                    De <strong>Buea</strong> à <strong>Yaoundé</strong> en passant par <strong>Douala</strong>, le Cameroun vit une véritable révolution numérique. 
+                    Ce secteur, en pleine expansion, redéfinit le paysage économique et offre des opportunités inédites à la jeunesse ambitieuse.
+                </p>
+            </div>
+        </section>
+
+        <!-- Les Métiers (Grid UI) -->
+        <section id="metiers" class="container">
+            <div class="section-header">
+                <h2>Les métiers qui changent la donne</h2>
+                <p>Des carrières innovantes, créatives et en pleine demande sur le marché local et international.</p>
+            </div>
+
+            <div class="jobs-grid">
+                <!-- Dev Web -->
+                <article class="job-card">
+                    <div class="icon-wrapper"><i class="fa-solid fa-code"></i></div>
+                    <h3>Développeur Web</h3>
+                    <p>Architecte du web, il crée des sites et des applications vitales pour les entreprises et l'administration.</p>
+                </article>
+
+                <!-- Community Manager -->
+                <article class="job-card">
+                    <div class="icon-wrapper"><i class="fa-solid fa-users"></i></div>
+                    <h3>Community Manager</h3>
+                    <p>Voice des marques sur les réseaux sociaux, il anime la communauté digitale et fidélise la clientèle.</p>
+                </article>
+
+                <!-- Cyber -->
+                <article class="job-card">
+                    <div class="icon-wrapper"><i class="fa-solid fa-shield-halved"></i></div>
+                    <h3>Expert Cybersécurité</h3>
+                    <p>Gardien du temple, il protège les données sensibles contre les cyberattaques de plus en plus fréquentes.</p>
+                </article>
+
+                <!-- Data Analyst -->
+                <article class="job-card">
+                    <div class="icon-wrapper"><i class="fa-solid fa-chart-pie"></i></div>
+                    <h3>Data Analyst</h3>
+                    <p>Détective des chiffres, il analyse les données massives pour guider les décisions stratégiques.</p>
+                </article>
+
+                <!-- UX/UI -->
+                <article class="job-card">
+                    <div class="icon-wrapper"><i class="fa-solid fa-pen-nib"></i></div>
+                    <h3>UX/UI Designer</h3>
+                    <p>Artiste de l'expérience utilisateur, il conçoit des interfaces intuitives et esthétiques pour les apps.</p>
+                </article>
+
+                <!-- Product Manager -->
+                <article class="job-card">
+                    <div class="icon-wrapper"><i class="fa-solid fa-list-check"></i></div>
+                    <h3>Product Manager</h3>
+                    <p>Chef d'orchestre digital, il définit la stratégie d'un produit numérique et coordonne les équipes.</p>
+                </article>
+                
+                <!-- Marketing Digital -->
+                <article class="job-card">
+                    <div class="icon-wrapper"><i class="fa-solid fa-bullhorn"></i></div>
+                    <h3>Expert Marketing Digital</h3>
+                    <p>Stratège de la visibilité, il optimise le référencement (SEO) et gère les campagnes publicitaires en ligne.</p>
+                </article>
+
+                <!-- Dev Mobile -->
+                <article class="job-card">
+                    <div class="icon-wrapper"><i class="fa-solid fa-mobile-screen"></i></div>
+                    <h3>Développeur Mobile</h3>
+                    <p>Spécialiste des apps, il programme les applications Android et iOS qui font le quotidien des Camerounais.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Silicon Mountain Focus -->
+        <section id="focus" class="container">
+            <div class="feature-split">
+                <div class="feature-content">
+                    <span style="color: var(--bleu-neon); font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Focus Écosystème</span>
+                    <h2>Le Phénomène Silicon Mountain</h2>
+                    <p>
+                        Il y a 10 ans, ces métiers n'existaient pas ou étaient confidentiels. Aujourd'hui, 
+                        <strong>Buea</strong> s'impose comme le cœur battant de cette innovation, surnommé le "Silicon Mountain" en référence à la Silicon Valley.
+                    </p>
+                    <p>Un écosystème dynamique qui irrigue désormais tout le pays :</p>
+                    
+                    <div class="location-tag"><i class="fa-solid fa-location-dot"></i> Buea : Le berceau des startups tech.</div>
+                    <div class="location-tag"><i class="fa-solid fa-location-dot"></i> Douala : Le hub économique et des affaires.</div>
+                    <div class="location-tag"><i class="fa-solid fa-location-dot"></i> Yaoundé : Le centre administratif.</div>
+                </div>
+                <div class="feature-image">
+                    <img src="image/valley.jpg" alt="Silicon Mountain Team">
+                </div>
+            </div>
+        </section>
+
+        <!-- Guidance / Orientation -->
+        <section id="orientation" class="container">
+            <div class="section-header">
+                <h2>S'orienter dans le numérique</h2>
+                <p>Comment savoir si c'est fait pour vous et par où commencer ?</p>
+            </div>
+
+            <div class="guidance-grid">
+                <!-- Box 1 -->
+                <article class="guide-card">
+                    <h3><i class="fa-solid fa-magnifying-glass-chart"></i> Repérer un potentiel</h3>
+                    <p style="margin-bottom: 20px;">Comment savoir si un élève est fait pour le numérique ? Cherchez ces signes :</p>
+                    <ul class="guide-list">
+                        <li>Une curiosité insatiable pour comprendre "comment ça marche".</li>
+                        <li>Une capacité de logique et de résolution de problèmes.</li>
+                        <li>Une autodidaxie : il apprend souvent seul grâce à Internet.</li>
+                        <li>Une créativité dans l'utilisation des outils digitaux.</li>
+                    </ul>
+                </article>
+
+                <!-- Box 2 -->
+                <article class="guide-card" style="border-left-color: var(--bleu-vif);">
+                    <h3><i class="fa-solid fa-graduation-cap"></i> Choisir sa formation</h3>
+                    <p style="margin-bottom: 20px;">Le panorama des opportunités informatiques est large. Voici les pistes :</p>
+                    <ul class="guide-list">
+                        <li><strong>Écoles d'ingénierie :</strong> Pour un cursus académique complet (Polytech, ENSP).</li>
+                        <li><strong>Bootcamps & Formation Pro :</strong> Pour une insertion rapide (6 mois - 1 an).</li>
+                        <li><strong>Auto-formation certifiante :</strong> Via les plateformes internationales couplées à des projets locaux.</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- CTA Final -->
+        <section class="container">
+            <div class="cta-section">
+                <h2>Prêt à rejoindre la révolution ?</h2>
+                <p>Le numérique camerounais recrute. Formez-vous aux compétences de demain. Faites votre bilan</p>
+                <a href="Faire%20un%20bilan.html" class="btn-white">Commencer maintenant</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <a href="#" class="footer-logo">Académie de l'Orientation</a>
+            <div class="footer-links">
+                <a href="mentions%20legales.html">Mentions Légales</a>
+                <a href="Contact.html">Contact</a>
+                <a href="Blog.html">Blog</a>
+            </div>
+            <p>&copy; 2026 Tous droits réservés. Guide des Métiers du Numérique - Cameroun</p>
+        </div>
+    </footer>
+
+</body>
+</html>

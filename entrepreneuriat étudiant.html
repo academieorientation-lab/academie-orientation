@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entreprendre ou chômer : le choix raisonnable | Académie de l'Orientation</title>
+    <meta name="description" content="Analyse : Face à un marché du travail incertain, l'entrepreneuriat devient-il l'alternative la plus rationnelle au chômage ?">
+    
+    <!-- Google Fonts: Inter (UI) et Lora (Lecture confortable) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- VARIABLES --- */
+        :root {
+            --color-violet-deep: #3a0ca3;
+            --color-violet-dark: #480ca8;
+            --color-blue-primary: #4361ee;
+            --color-blue-light: #4895ef;
+            --color-bg-body: #f3f4f6;
+            --color-bg-card: #ffffff;
+            --color-text-main: #1f2937;
+            --color-text-muted: #6b7280;
+            
+            --container-width: 900px; /* Largeur idéale pour la lecture */
+            --radius-card: 16px;
+            --shadow-soft: 0 10px 40px -10px rgba(0,0,0,0.08);
+            --shadow-hover: 0 20px 40px -10px rgba(0,0,0,0.12);
+        }
+
+        /* --- RESET --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Lora', serif; /* Police sérif pour le confort de lecture */
+            background-color: var(--color-bg-body);
+            color: var(--color-text-main);
+            line-height: 1.8;
+            font-size: 18px;
+        }
+
+        /* --- UI ELEMENTS (Sans-serif) --- */
+        h1, h2, h3, h4, .btn, .nav-container, .meta-info, .category-tag, blockquote {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* --- LAYOUT --- */
+        .wrapper {
+            max-width: var(--container-width);
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* --- HEADER --- */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 15px 0;
+        }
+
+        .nav-container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: var(--color-violet-deep);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-btn {
+            background: white;
+            border: 1px solid #e5e7eb;
+            padding: 8px 16px;
+            border-radius: 8px;
+            color: var(--color-text-main);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .back-btn:hover { background: #f9fafb; border-color: var(--color-blue-primary); color: var(--color-blue-primary); }
+
+        /* --- HERO CARD --- */
+        .hero-card {
+            background: var(--color-bg-card);
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-soft);
+            overflow: hidden;
+            margin-bottom: 40px;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .hero-content {
+            padding: 40px;
+        }
+
+        .category-tag {
+            background-color: #e0e7ff;
+            color: var(--color-violet-deep);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            line-height: 1.2;
+            color: #111827;
+            margin-bottom: 25px;
+            font-weight: 800;
+        }
+
+        .meta-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 0.9rem;
+            color: var(--color-text-muted);
+            border-top: 1px solid #f3f4f6;
+            padding-top: 25px;
+        }
+
+        .author-pill {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            color: var(--color-text-main);
+        }
+        .author-pill img {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+        }
+
+        /* --- MAIN CONTENT BLOCKS --- */
+        .content-block {
+            background: var(--color-bg-card);
+            border-radius: var(--radius-card);
+            padding: 50px; /* Plus d'espace interne */
+            box-shadow: var(--shadow-soft);
+            margin-bottom: 40px;
+        }
+
+        .intro-lead {
+            font-size: 1.3rem;
+            color: #374151;
+            font-style: italic;
+            margin-bottom: 30px;
+            border-left: 4px solid var(--color-blue-primary);
+            padding-left: 25px;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: var(--color-violet-deep);
+            margin: 40px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f3f4f6;
+        }
+
+        p { margin-bottom: 25px; }
+
+        /* --- COMPARISON GRID (Well Disposed) --- */
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .comp-box {
+            background: #f9fafb;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            transition: transform 0.3s;
+        }
+        
+        .comp-box:hover {
+            transform: translateY(-5px);
+            border-color: var(--color-blue-primary);
+        }
+
+        .comp-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .comp-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .box-bad { color: #dc2626; }
+        .box-good { color: var(--color-blue-primary); }
+        .box-bad .comp-box { background: #fef2f2; border-color: #fecaca; }
+        .box-good .comp-box { background: #eff6ff; border-color: #bfdbfe; }
+
+        /* --- QUOTE --- */
+        blockquote {
+            background: linear-gradient(to right, rgba(58, 12, 163, 0.05), transparent);
+            border-left: 5px solid var(--color-violet-deep);
+            padding: 30px;
+            margin: 40px 0;
+            font-size: 1.4rem;
+            color: var(--color-violet-dark);
+            font-style: italic;
+            border-radius: 0 12px 12px 0;
+        }
+
+        /* --- LISTS --- */
+        ul {
+            list-style: none;
+            margin: 25px 0;
+            background: #fff;
+            padding: 20px;
+            border: 1px solid #f3f4f6;
+            border-radius: 8px;
+        }
+        ul li {
+            padding: 10px 0;
+            border-bottom: 1px dashed #e5e7eb;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        ul li:last-child { border-bottom: none; }
+        ul li i { color: var(--color-blue-primary); margin-top: 6px; }
+
+        /* --- AUTHOR BOX (Bottom) --- */
+        .author-card {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            background: #111827; /* Dark card */
+            color: white;
+            padding: 40px;
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .author-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid var(--color-blue-primary);
+            flex-shrink: 0;
+        }
+
+        .author-details h4 { font-size: 1.2rem; margin-bottom: 5px; }
+        .author-details p { font-size: 0.95rem; opacity: 0.8; margin-bottom: 10px; font-family: 'Inter', sans-serif; }
+        .author-socials a { color: white; margin-right: 15px; font-size: 1.1rem; transition: color 0.2s; }
+        .author-socials a:hover { color: var(--color-blue-light); }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            :root { --container-width: 100%; }
+            .hero-content, .content-block { padding: 25px; }
+            h1 { font-size: 1.8rem; }
+            .comparison-grid { grid-template-columns: 1fr; }
+            .author-card { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="Accueil.html" class="logo">
+                <i class="fa-solid fa-compass"></i> Académie de l'Orientation
+            </a>
+            <a href="Blog.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i>Blog</a>
+        </div>
+    </header>
+
+    <div class="wrapper">
+        
+        <!-- Bloc Héro -->
+        <article class="hero-card">
+            <img src="image/chomage.jpg" alt="Entrepreneuriat" class="hero-image">
+            <div class="hero-content">
+                <span class="category-tag">Opinion & Stratégie</span>
+                <h1>Entreprendre ou chômer : le choix raisonnable</h1>
+                <div class="meta-info">
+                    <div class="author-pill">
+                        <img src="image/fje.jpg.png" alt="Auteur">
+                        <span>Franck Joseph ESSOMBA</span>
+                    </div>
+                    <span><i class="fa-regular fa-calendar"></i> 20 février 2026</span>
+                    <span><i class="fa-regular fa-clock"></i> 6 min</span>
+                </div>
+            </div>
+        </article>
+
+        <!-- Bloc Contenu Principal -->
+        <section class="content-block">
+            <p class="intro-lead">
+                Pendant longtemps, le chemin tracé était le suivant : études, diplôme, CDI, retraite. Mais face à la précarisation, l'entrepreneuriat n'est plus une aventure, c'est une stratégie de survie.
+            </p>
+
+            <h2>La fin de la sécurité de l'emploi</h2>
+            <p>Il faut oser le dire : le salariat classique est en crise. Les licenciements économiques se multiplient, même dans des secteurs jugés "incontournables". Attendre qu'un employeur vous donne une chance est une stratégie passive qui place votre destin entre les mains d'autres.</p>
+            <p>Le chômage n'est plus seulement un état transitoire, il est devenu un risque structurel pour de nombreux actifs. Face à ce constat, l'inaction est le danger le plus grand.</p>
+
+            <blockquote>
+                "Entreprendre, ce n'est pas jouer la loterie. C'est reprendre le contrôle de sa propre employabilité. C'est remplacer la dépendance par l'autonomie."
+            </blockquote>
+
+            <h2>Le raisonnement rationnel</h2>
+            <p>Contrairement aux idées reçues, l'entrepreneuriat s'apprend. Avec les bonnes méthodes, il est possible de minimiser les risques. Voici pourquoi créer son activité est une démarche calculée :</p>
+
+            <ul>
+                <li><i class="fa-solid fa-check-circle"></i> <div><strong>Diversification des revenus :</strong> Ne plus dépendre d'un seul client (l'employeur) réduit le risque de faillite personnelle.</div></li>
+                <li><i class="fa-solid fa-check-circle"></i> <div><strong>Adaptabilité immédiate :</strong> L'entrepreneur ajuste son offre en temps réel. Le salarié subit souvent les restructurations avant de pouvoir réagir.</div></li>
+                <li><i class="fa-solid fa-check-circle"></i> <div><strong>Investissement en soi :</strong> Chaque heure travaillée construit <em>votre</em> actif, pas celui d'une société anonyme.</div></li>
+            </ul>
+
+            <h2>Comparaison des stratégies</h2>
+            <div class="comparison-grid">
+                <!-- Option A -->
+                <div class="comp-box box-bad">
+                    <i class="fa-solid fa-ban comp-icon"></i>
+                    <span class="comp-title">L'attente passive</span>
+                    <p style="font-size: 0.95rem; margin-bottom: 0;">Dépendance aux décisions d'autrui, baisse de confiance, obsolescence des compétences, stress financier imprévisible.</p>
+                </div>
+                <!-- Option B -->
+                <div class="comp-box box-good">
+                    <i class="fa-solid fa-rocket comp-icon"></i>
+                    <span class="comp-title">L'action calculée</span>
+                    <p style="font-size: 0.95rem; margin-bottom: 0;">Contrôle de l'activité, développement continu de compétences, potentiel de revenus illimité, résilience face au marché.</p>
+                </div>
+            </div>
+
+            <h2>Démystifier le risque</h2>
+            <p>On oppose souvent "Salaire stable" à "Entrepreneuriat risqué". C'est faux. Le vrai risque est de ne pas avoir de plan B. Aujourd'hui, lancer une micro-entreprise nécessite peu de capitaux, mais demande une grande <strong>clarté d'esprit</strong>.</p>
+            <p>C'est là que notre méthodologie entre en jeu. Avant de vous lancer, nous valididerons 3 piliers essentiels :</p>
+            <ol style="margin-left: 20px; color: #4b5563;">
+                <li style="margin-bottom: 10px;">Votre capacité à résoudre un problème réel.</li>
+                <li style="margin-bottom: 10px;">Votre tolérance à l'incertitude.</li>
+                <li>Votre réseau et vos ressources disponibles.</li>
+            </ol>
+
+            <h2>Conclusion : De la survie à l'épanouissement</h2>
+            <p>Entreprendre ne garantit pas le succès immédiat, mais c'est la seule stratégie qui permet d'agir sur son sort. Choisir de créer, c'est choisir de ne pas subir la casse de l'emploi traditionnel. C'est un acte de responsabilité personnelle.</p>
+            <p>Alors, préférez-vous attendre que le vent tourne, ou hisser vos voiles ?</p>
+        </section>
+
+        <!-- Bloc Auteur -->
+        <div class="author-card">
+            <img src="image/fje.jpg.png" alt="Auteur" class="author-avatar">
+            <div class="author-details">
+                <h4><a href="Franck%20Joseph%20Essomba.html" style="font-weight: 600; font-size: 0.9rem; color: white; display: block; margin-bottom: 5px;">À propos de Franck Joseph ESSOMBA</a></h4>
+                <p>Spécialiste en Orientation scolaire et employabilité. Innovateur psychopédagogique et promoteur du programme de Digitalisation des Outils de l'Orientation au Cameroun (DIGISOC)</p>
+
+                <div class="author-socials">
+                    <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-solid fa-envelope"></i></a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
